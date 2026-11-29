@@ -45,6 +45,7 @@ git status --short   # 생성 파일(db/cases.json · README.md · docs/)이 바
 - 사주 적용(`T:` 줄)은 단건 구매 기준. 구독형 사례도 단건 구매로 옮겨 씁니다.
 - 분류 값은 `db/taxonomy.json`에 있는 id만. 새 값이 필요하면 taxonomy에 먼저 추가합니다.
 - 글은 쉬운 한국어, 짧은 문장. 기존 사례 말투를 따릅니다.
+- API 키·비번 값은 코드·문서·커밋 어디에도 넣지 않습니다. 사이트 비번 중계는 `site/pass.js`(webtoon `rough/pass.js`와 같은 파일, 둘을 같이 고침)와 webtoon 저장소의 `worker/`(Cloudflare Worker, 배포 안내 `worker/README.md`). 키는 Cloudflare 비밀값에만 있습니다.
 
 ## 스킬 (`.claude/skills/`)
 - `/case-ingest` — 기사·책 메모·URL을 사례로 넣거나 기존 사례에 덧붙임 → 빌드·검사까지

@@ -32,7 +32,9 @@ const THEORY = {}; (window.CHAPTERS || []).forEach(ch => ch.T.forEach(t => { THE
 const toolChip = id => { const x = THEORY[id]; return x ? `<a class="fw-chip" href="${esc(P.href(x.view, id))}" target="_blank" rel="noopener">${x.no}장 · ${esc(x.t.split(' — ')[0])}</a>` : ''; };
 
 /* ───── 상태 ───── */
+const SP = window.SitePass; // 사이트 비번(pass.js): 들어왔으면 key = 'pass:site'로 중계 서버를 씀
 let key = ls.get(KEY, ''), store = ls.get(STORE, { list: [], cur: null }), proj = null, busy = null, ctrl = null, cur = 'idea';
+if (!key && SP?.valid() && SP.has('claude')) key = SP.SENTINEL;
 const DATA = { cases: null, context: null };
 const blankProject = () => ({ id: 'p' + Date.now(), created: Date.now(), updated: Date.now(), title: '', origin: '', saju: true, cur: 'idea', drafts: {}, stages: Object.fromEntries(STAGES.map(s => [s.id, { plans: [], adopted: null }])) });
 const save = () => { if (!proj) return; proj.updated = Date.now(); proj.cur = cur; const i = store.list.findIndex(p => p.id === proj.id); if (i < 0) store.list.unshift(proj); else store.list[i] = proj; store.cur = proj.id; if (!ls.set(STORE, store)) toast('브라우저 저장 공간이 꽉 찼어요. 오래된 프로젝트를 내보내고 지워 주세요'); };
@@ -75,10 +77,10 @@ function top() {
   return `<div class="fw-top"><select data-proj aria-label="프로젝트"><option value="">+ 새 프로젝트</option>${list.map(p => `<option value="${p.id}"${proj && p.id === proj.id ? ' selected' : ''}>${esc(p.title || p.origin.slice(0, 24) || '제목 없음')}</option>`).join('')}</select>
     ${proj && STAGES.some(s => proj.stages[s.id].plans.length) ? '<a class="btn sm dark" href="#report">결과 보기</a>' : ''}
     <details class="fw-menu"><summary class="ib" aria-label="더 보기">${ICON.more}</summary><div class="fw-pop">
-      <button data-act="key">${ICON.gear} API 키${key ? '' : ' (없음)'}</button>
+      <button data-act="key">${ICON.gear} API 키${SP?.isPass(key) ? ' (사이트 비번)' : key ? '' : ' (없음)'}</button>
       ${proj ? '<button data-act="export">JSON 내보내기</button>' : ''}<label>JSON 가져오기<input type="file" accept=".json,application/json" data-import hidden></label>
       ${proj ? '<button data-act="delproj" class="no">이 프로젝트 지우기</button>' : ''}</div></details></div>
-    <div class="fw-key" ${key ? 'hidden' : ''}><p><b>Claude API 키</b> — 노아와 같은 키예요. 이 브라우저에만 저장되고 Anthropic API로만 보내져요.</p><form data-keyform><input type="password" placeholder="sk-ant-…" autocomplete="off" aria-label="Anthropic API 키"><button class="btn sm dark">저장</button>${key ? '<button type="button" class="btn sm" data-act="keydel">지우기</button>' : ''}</form></div>`;
+    <div class="fw-key" ${key ? 'hidden' : ''}><p><b>Claude API 키</b> — 노아와 같은 키예요. 이 브라우저에만 저장되고 Anthropic API로만 보내져요.${SP?.isPass(key) ? ' 지금은 <b>사이트 비번</b>으로 연결돼 있어요. 키를 넣으면 그 키를 써요.' : SP?.on ? ' 사이트 비번이 있으면 키 없이 쓸 수 있어요 — <button type="button" class="btn sm" data-act="pass">비번으로 들어가기</button>' : ''}</p><form data-keyform><input type="password" placeholder="sk-ant-…" autocomplete="off" aria-label="Anthropic API 키"><button class="btn sm dark">저장</button>${key ? '<button type="button" class="btn sm" data-act="keydel">지우기</button>' : ''}</form></div>`;
 }
 function tabs() {
   return `<nav class="fw-tabs" aria-label="단계">${STAGES.map((s, i) => { const n = proj ? proj.stages[s.id].plans.length : 0; return `<button data-tab="${s.id}" aria-selected="${s.id === cur}"><em>${i + 1}</em><span>${s.name}</span>${n ? `<i>${n}</i>` : ''}</button>`; }).join('')}</nav>`;
@@ -109,6 +111,7 @@ const grow = ta => { if (!ta) return; ta.style.height = 'auto'; ta.style.height 
 
 /* ───── 동작 ───── */
 async function gen() {
+  if (!key && SP?.on && !SP.valid()) { if (await askPass()) gen(); else { const k = root().querySelector('.fw-key'); if (k) k.hidden = false; } return; }
   if (!key) { const k = root().querySelector('.fw-key'); if (k) k.hidden = false; toast('API 키를 먼저 넣어 주세요'); return; }
   if (busy) return;
   const ta = root().querySelector('[data-draft]'), instruction = (ta?.value || '').trim();
@@ -121,7 +124,7 @@ async function gen() {
     proj.stages[cur].plans.unshift({ id: 'v' + Date.now(), at: Date.now(), instruction, out, usage, model });
     if (!proj.title && cur === 'idea') proj.title = out.title;
     proj.drafts[cur] = '';
-  } catch (e) { proj.err[cur] = ctrl.signal.aborted ? '멈췄어요' : (/401|authentication/i.test(e.message) ? 'API 키가 올바르지 않아요. 키를 확인해 주세요' : e.message || String(e)); }
+  } catch (e) { proj.err[cur] = ctrl.signal.aborted ? '멈췄어요' : (e.error?.error?.type === 'pass_required' ? '사이트 비번 출입증이 만료됐어요. 비번을 다시 넣어 주세요' : /401|authentication/i.test(e.message) ? 'API 키가 올바르지 않아요. 키를 확인해 주세요' : e.message || String(e)); }
   finally { busy = null; ctrl = null; save(); render(); }
 }
 function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' })); a.download = name.replace(/[\\/:*?"<>|]/g, '_'); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
@@ -141,7 +144,8 @@ function bind() {
     if (a === 'gen') gen();
     else if (a === 'cancel') ctrl?.abort();
     else if (a === 'key') { const k = el.querySelector('.fw-key'); k.hidden = !k.hidden; if (!k.hidden) k.querySelector('input').focus(); }
-    else if (a === 'keydel') { key = ''; ls.del(KEY); render(); }
+    else if (a === 'keydel') { if (SP?.isPass(key)) SP.logout(); key = ''; ls.del(KEY); render(); }
+    else if (a === 'pass') askPass();
     else if (a === 'export') download(`${proj.title || 'framework'}.json`, JSON.stringify(proj, null, 2), 'application/json');
     else if (a === 'delproj' && confirm('이 프로젝트를 지울까요? 되돌릴 수 없어요')) { store.list = store.list.filter(p => p.id !== proj.id); proj = null; store.cur = null; cur = 'idea'; ls.set(STORE, store); render(); }
     else if (a === 'print') window.print();
@@ -193,5 +197,9 @@ function markdown() {
 try { P.theme && P.theme(); } catch (e) {}
 proj = store.list.find(p => p.id === store.cur) || null; cur = proj?.cur || 'idea';
 document.addEventListener('click', e => { const m = document.querySelector('details.fw-menu[open]'); if (m && !m.contains(e.target)) m.removeAttribute('open'); });
+// 사이트 비번: 키가 없으면 처음에 비번 창. 출입증이 사라지면(만료·비번 바뀜) 키를 비움
+function askPass(msg) { return SP.prompt(msg).then(ok => { if (ok && SP.has('claude')) { key = SP.SENTINEL; render(); toast('사이트 비번으로 들어왔어요'); return true; } return false; }); }
+SP?.onChange(s => { if (!s && SP.isPass(key)) { key = ''; render(); } });
 bind(); render();
+if (SP?.on && !key) askPass();
 window.FW = { STAGES, planSchema, markdown: () => proj && markdown(), get project() { return proj; } };
