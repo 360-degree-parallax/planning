@@ -1,5 +1,5 @@
 /* 노아 — 기획 공부 툴. 이론 장과 실무 방법 DB에서 주제를 고르거나 원하는 문제를 직접 써서 논술형 문제를 받고, 답을 쓰면 토론한다.
-   웹툰 러프 툴과 같은 방식: 내 Anthropic API 키를 넣으면 켜지고, 키는 이 브라우저(localStorage)에만 저장된다.
+   웹툰 러프 툴과 같은 방식: 내 Anthropic API 키를 넣으면 켜지고, 키는 이 브라우저(localStorage)에만 저장된다. 사이트 비번(pass.js)으로 들어오면 중계 서버를 쓴다.
    API는 브라우저에서 직접 호출한다(anthropic-dangerous-direct-browser-access). */
 (function(){
 const MODEL = 'claude-opus-5-5', API = 'https://api.anthropic.com/v1';
@@ -41,9 +41,13 @@ function topics() {
   return out;
 }
 
+// 사이트 비번(pass.js)으로 들어왔으면 key = 'pass:site' → 중계 서버로(키는 중계 서버에만 있음)
+const SP = window.SitePass;
 async function call(key, system, messages, onText, max = 4096) {
-  const r = await fetch(API + '/messages', {method: 'POST', headers: {'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'}, body: JSON.stringify({model: MODEL, max_tokens: max, system, messages, stream: true})});
-  if (!r.ok) { let m = `요청 실패 (${r.status})`; try { const j = await r.json(); m += ' — ' + (j.error?.message || ''); } catch (e) {} throw new Error(m); }
+  const pass = !!SP?.isPass(key), headers = {'content-type': 'application/json', 'anthropic-version': '2023-06-01'};
+  if (!pass) Object.assign(headers, {'x-api-key': key, 'anthropic-dangerous-direct-browser-access': 'true'});
+  const r = await (pass ? SP.fetch : fetch)((pass ? SP.PROXY + '/anthropic/v1' : API) + '/messages', {method: 'POST', headers, body: JSON.stringify({model: MODEL, max_tokens: max, system, messages, stream: true})});
+  if (!r.ok) { let m = `요청 실패 (${r.status})`; try { const j = await r.json(); m += ' — ' + (j.error?.message || ''); } catch (e) {} if (pass && r.status === 401) m = '사이트 비번 출입증이 만료됐어. 비번 다시 넣어 줘.'; throw new Error(m); }
   const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '', text = '', stop = '';
   for (;;) { const {done, value} = await rd.read(); if (done) break; buf += dec.decode(value, {stream: true}).replace(/\r\n?/g, '\n'); const parts = buf.split('\n\n'); buf = parts.pop(); for (const p of parts) { const line = p.split('\n').find(l => l.startsWith('data: ')); if (!line) continue; try { const ev = JSON.parse(line.slice(6)); if (ev.type === 'content_block_delta' && ev.delta?.type === 'text_delta') { text += ev.delta.text; onText(text); } if (ev.type === 'message_delta' && ev.delta?.stop_reason) stop = ev.delta.stop_reason; if (ev.type === 'error') throw new Error(ev.error?.message || '스트림 오류'); } catch (e) { if (e.message && !e.message.includes('JSON')) throw e; } } }
   if (stop === 'max_tokens') text += '\n\n_(말이 길어져서 여기서 끊겼어. "계속"이라고 보내 줘.)_';
@@ -68,6 +72,7 @@ const ICON = {
 function mount(el) {
   const T = topics(), groups = [...new Set(T.map(t => t.group))];
   let key = ls.get(KEY, ''), sessions = ls.get(HIST, []), cur = null, busy = false, picking = false;
+  if (!key && SP?.valid() && SP.has('claude')) key = SP.SENTINEL;
   const save = () => { if (!cur) return; const i = sessions.findIndex(s => s.id === cur.id); if (i < 0) sessions.unshift(cur); else sessions[i] = cur; sessions.sort((a, b) => (b.last || b.at) - (a.last || a.at)); sessions = sessions.slice(0, 40); ls.set(HIST, sessions); };
   el.innerHTML = `<div class="kt">
     <aside class="kt-list">
@@ -82,7 +87,7 @@ function mount(el) {
       <form class="kt-input"><button type="button" class="ib" data-act="new" title="새 주제" aria-label="새 주제">${ICON.plus}</button><textarea rows="3" placeholder="메시지 입력 (Enter 보내기 · Shift+Enter 줄바꿈)" aria-label="메시지"></textarea><button class="kt-send" aria-label="보내기" disabled>${ICON.send}</button></form>
     </section></div>`;
   const q = s => el.querySelector(s), log = q('.kt-log'), ta = q('.kt-input textarea'), sendBtn = q('.kt-send');
-  const keyst = () => { q('[data-keyst]').textContent = key ? `저장된 키 ${key.slice(0, 10)}…${key.slice(-4)}` : '아직 키가 없어요'; q('[data-keydel]').hidden = !key; };
+  const keyst = () => { q('[data-keyst]').textContent = SP?.isPass(key) ? '사이트 비번으로 연결됨 · 내 키를 넣으면 그 키를 써요' : key ? `저장된 키 ${key.slice(0, 10)}…${key.slice(-4)}` : '아직 키가 없어요'; q('[data-keydel]').hidden = !key; };
   const showKey = on => { q('.kt-key').hidden = !on; if (on) { keyst(); q('.kt-key input').focus(); } };
   const renderRooms = () => { q('.kt-rooms').innerHTML = sessions.length ? sessions.map(s => { const lastM = [...s.messages].reverse().find(m => m.role === 'assistant' || m !== s.messages[0]); return `<button type="button" data-s="${s.id}" aria-selected="${!!(cur && cur.id === s.id)}"><i class="kt-av">N</i><span class="kt-rmeta"><b>${esc(s.topic)}</b><small>${esc(plain(lastM && lastM !== s.messages[0] ? lastM.content : '문제를 받는 중…')).slice(0, 60)}</small></span><time>${fmtList(s.last || s.at)}</time></button>`; }).join('') : '<p class="kt-empty-l">아직 대화가 없어요.<br>＋를 눌러 주제를 골라 봐.</p>'; el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { cur = sessions.find(s => s.id === b.dataset.s); picking = false; el.classList.add('open'); render(); }); };
   const noahBubble = (html, t, first, live) => `<div class="kt-row l${first ? ' first' : ''}">${first ? '<i class="kt-av">N</i>' : '<i class="kt-av sp"></i>'}<div class="kt-col">${first ? '<span class="kt-name">노아</span>' : ''}<div class="kt-line"><div class="kt-b${live ? ' live' : ''}">${html}</div>${t ? `<time>${fmtTime(t)}</time>` : ''}</div></div></div>`;
@@ -91,7 +96,7 @@ function mount(el) {
   function pickerHtml() {
     return noahBubble(`<p><b>뭐부터 할래?</b> 주제를 고르든, 받고 싶은 문제를 아래에 그냥 써 주든 — 논술 문제 던질게. 답 쓰면 그다음부턴 토론이야.</p>
       <div class="kt-pick"><select data-group aria-label="주제 묶음"><option value="">전체에서 무작위</option>${groups.map(g => `<option>${esc(g)}</option>`).join('')}</select><select data-topic aria-label="주제"></select><textarea data-free rows="3" aria-label="받고 싶은 문제" placeholder="받고 싶은 문제를 자유롭게 써도 돼 (쓰면 이걸 먼저 봐) — 예: GTM 가격 정할 때 경쟁사 가격을 그냥 따라가면 왜 안 되는지, 숫자 있는 상황으로 내 줘"></textarea><button type="button" class="btn sm dark" data-act="start">문제 받기</button></div>
-      ${key ? '' : '<p class="kt-warn">먼저 위에서 API 키를 넣어 줘. 키 없으면 나 말 못 해.</p>'}`, Date.now(), true);
+      ${key ? '' : `<p class="kt-warn">먼저 ${SP?.on ? '사이트 비번이나 ' : ''}API 키를 넣어 줘. 없으면 나 말 못 해.</p>`}`, Date.now(), true);
   }
   const fillTopics = () => { const g = q('[data-group]'); if (!g) return; q('[data-topic]').innerHTML = '<option value="">무작위</option>' + T.filter(t => !g.value || t.group === g.value).map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join(''); };
   function render(liveText) {
@@ -154,10 +159,12 @@ function mount(el) {
     else if (a === 'back') el.classList.remove('open');
     else if (a === 'del' && cur && confirm('이 토론을 지울까요?')) { sessions = sessions.filter(s => s.id !== cur.id); ls.set(HIST, sessions); cur = null; picking = true; render(); } });
   q('.kt-key form').onsubmit = async e => { e.preventDefault(); const v = e.target.querySelector('input').value.trim(); if (!/^sk-ant-[A-Za-z0-9_-]{20,}$/.test(v) || v.startsWith('sk-ant-admin')) { alert('Claude API 키 형식이 아니에요 (sk-ant-로 시작하는 일반 키)'); return; } try { const r = await fetch(`${API}/models/${MODEL}`, {headers: {'x-api-key': v, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'}}); if (!r.ok) throw new Error(r.status); } catch (err) { if (!confirm(`키 확인에 실패했어요(${err.message}). 그래도 저장할까요?`)) return; } key = v; ls.set(KEY, key); e.target.querySelector('input').value = ''; showKey(false); render(); };
-  q('[data-keydel]').onclick = () => { key = ''; ls.del(KEY); keyst(); render(); };
+  q('[data-keydel]').onclick = () => { if (SP?.isPass(key)) SP.logout(); key = ''; ls.del(KEY); keyst(); render(); };
+  SP?.onChange(s => { if (!s && SP.isPass(key)) { key = ''; keyst(); render(); } });
   let composing = false; ta.addEventListener('compositionstart', () => composing = true); ta.addEventListener('compositionend', () => setTimeout(() => composing = false)); ta.oninput = grow; const touch = matchMedia('(pointer: coarse)').matches; if (touch) ta.placeholder = '메시지 입력 (보내기는 오른쪽 버튼)'; ta.onkeydown = e => { if (!touch && e.key === 'Enter' && !e.shiftKey && !e.isComposing && !composing && e.keyCode !== 229) { e.preventDefault(); send(); } };
   q('.kt-input').onsubmit = e => { e.preventDefault(); send(); };
-  picking = true; if (!key) showKey(true); render();
+  picking = true; render();
+  if (!key) { if (SP?.on) SP.prompt().then(ok => { if (ok && SP.has('claude')) { key = SP.SENTINEL; showKey(false); render(); } else showKey(true); }); else showKey(true); }
 }
 window.NOAH = { mount, topics, PERSONA, MODEL };
 })();

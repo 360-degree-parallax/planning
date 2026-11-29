@@ -2,11 +2,15 @@
 // 단계마다 사용자가 주관식으로 지시하면 Claude가 문제를 푸는 방향을 스스로 추론해 기획안을 하나 만든다.
 // 단계마다 꼭 필요한 핵심(core)만 정해 두고, 나머지 도구(3C, GTM, 이슈트리, ICE …)는 필요할 때만 골라 쓴다.
 // webtoon/rough/claude.js와 같은 방식: 공식 SDK(브라우저 번들) + 스트리밍 + JSON 스키마 출력 + 거절 시 서버 측 대체 모델.
-// 키는 사용자가 넣고 이 브라우저에만 저장된다(노아와 같은 키).
+// 키는 사용자가 넣고 이 브라우저에만 저장된다(노아와 같은 키). 사이트 비번으로 들어오면 중계 서버를 쓴다.
 import Anthropic from './vendor/anthropic-sdk.mjs';
 
 export const MODEL = 'claude-opus-5-5';
-const client = apiKey => new Anthropic({ apiKey, baseURL: 'https://api.anthropic.com', dangerouslyAllowBrowser: true, maxRetries: 2 });
+// 사이트 비번(site/pass.js)으로 들어왔으면 키 대신 'pass:site'가 오고 중계 서버로 보낸다(키는 중계 서버에만 있음)
+const SP = () => globalThis.SitePass;
+const client = apiKey => SP()?.isPass(apiKey)
+  ? new Anthropic({ apiKey: 'site-pass', baseURL: SP().PROXY + '/anthropic', fetch: SP().fetch, dangerouslyAllowBrowser: true, maxRetries: 2 })
+  : new Anthropic({ apiKey, baseURL: 'https://api.anthropic.com', dangerouslyAllowBrowser: true, maxRetries: 2 });
 
 /* 스키마 도우미 (structured outputs: 모든 속성 required, additionalProperties false) */
 const str = d => ({ type: 'string', description: d });
