@@ -196,7 +196,8 @@ const T = [
     ['<a href="'+GH+'2026-11-29-market-research-plus.md" target="_blank" rel="noopener">시장조사 보강</a>','공식 통계, 메타 광고, 상담 플랫폼, 사주나루 장기 추이'],
     ['<a href="'+GH+'2026-11-29-complaints.md" target="_blank" rel="noopener">불만·환불</a>','앱 리뷰 약 3,400건과 커뮤니티'],
     ['<a href="'+GH+'2026-11-29-overseas.md" target="_blank" rel="noopener">해외판</a>','타이트 국가별 카탈로그, 일본·대만 시장'],
-    ['<a href="'+GH+'2026-11-29-sales-funnel-calendar.md" target="_blank" rel="noopener">판매·퍼널·달력</a>','리뷰 판매 추정, 재구매, 퍼널, 약관, 수요 달력, 유튜브']]},
+    ['<a href="'+GH+'2026-11-29-sales-funnel-calendar.md" target="_blank" rel="noopener">판매·퍼널·달력</a>','리뷰 판매 추정, 재구매, 퍼널, 약관, 수요 달력, 유튜브'],
+    ['<a href="'+GH+'2026-11-30-cheongwoldang-chat-ideas.md" target="_blank" rel="noopener">청월당 채팅 개선</a> · <a href="cw-chat.html">지도 페이지</a>','운세 상담(캐릭터 채팅) 이슈트리, 2×2 매트릭스, 아이디어별 5 Why·So what·Why not yet·꼬리 아이디어']]},
   {type:'table', title:'계속 쌓는 자료', head:['자료','내용'], rows:[
     ['<a href="https://github.com/360-degree-parallax/planning/tree/main/research/price" target="_blank" rel="noopener">research/price</a>','청월당·타이트 상품·가격 스냅숏. 매주 월요일 자동 저장·비교 (첫 기준 2026-11-29, 2026-11-30 변화 없음)']]},
   {type:'list', title:'근거 수준 표시', items:[
