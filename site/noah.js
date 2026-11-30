@@ -1,9 +1,11 @@
-/* 노아 — 기획 공부 툴. 이론 장과 실무 방법 DB에서 주제를 고르거나 원하는 문제를 직접 써서 논술형 문제를 받고, 답을 쓰면 토론한다.
+/* 노아 — 기획 공부 툴. 두 가지 모드:
+   · 문제 받기: 이론 장과 실무 방법 DB에서 주제를 고르거나 원하는 문제를 직접 써서 논술형 문제를 받고, 답을 쓰면 토론한다.
+   · 문제 분석·해결: 내가 가진 실제 문제를 쓰면 현상 → 진짜 문제 → 5 Why → 가설 판정 → 해결 → 검증 순서로 같이 풀고, 사례 DB에서 비슷한 사례를 근거로 붙인다.
    웹툰 러프 툴과 같은 방식: 내 Anthropic API 키를 넣으면 켜지고, 키는 이 브라우저(localStorage)에만 저장된다. 사이트 비번(pass.js)으로 들어오면 중계 서버를 쓴다.
    API는 브라우저에서 직접 호출한다(anthropic-dangerous-direct-browser-access). */
 (function(){
 const MODEL = 'claude-opus-5-5', API = 'https://api.anthropic.com/v1';
-const KEY = 'noah-key', HIST = 'noah-sessions';
+const KEY = 'noah-key', HIST = 'noah-sessions', MODEK = 'noah-mode';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
 const strip = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -32,6 +34,18 @@ const PERSONA = `너는 "노아"다. 기획 공부를 같이 하는 시니어 �
 - 사주 서비스(AI 사주 웹사이트 · 커머스형 · 결제가 최종 지표)에 대입해 보게 한다.
 - 항상 마지막 줄은 상대가 다음에 생각해 올 질문 하나로 끝낸다.
 - 길게 늘어놓지 않는다. 300~600자 안팎. 목록은 꼭 필요할 때만.`;
+
+/* 문제 분석·해결 모드 — 문제를 내지 않고, 상대가 가져온 실제 문제를 같이 푼다 (사례 DB의 X → P → 가설 판정 → 해결 → L 구조) */
+const SOLVE = `[이번 모드: 문제 분석·해결] 이번엔 문제를 내지 마. 상대가 가져온 실제 문제를 같이 분석하고 해결안까지 간다. 위의 길이 제한 대신 아래를 따른다.
+첫 답은 이 순서로 (소제목은 굵게, 900~1,400자):
+1. **현상과 진짜 문제** — 상대가 말한 현상(X)과, 다시 정의한 문제(P)를 한 줄씩. 정보가 모자란 부분은 "가정:"이라고 밝힌다.
+2. **왜 (5 Why)** — 3~5단계로 근본 원인까지. 각 단계는 한 줄.
+3. **가설** — 3~4개를 판정과 함께 표로: O 뻔함 · I 불가능 · B 통념의 맹점 · T 타이밍. 가설마다 Why not yet(왜 아직 아무도 안 했나 · 왜 지금은 되나) 한 줄. 뻔한 답(O)과 맹점(B)·타이밍(T)을 나란히 둔다.
+4. **해결 방향** — 가장 유력한 가설 하나를 골라 이유와 함께. 사주 서비스(AI 사주 웹사이트 · 단건 결제가 최종 지표) 기준으로 이번 주에 할 수 있는 구체 행동 2~3개.
+5. **검증** — 북극성 지표 1개 · 선행 지표 1~2개 · 가드레일 1개, 그리고 가장 싸게 확인하는 실험 하나(A/B 등, 기간과 판정 기준 포함).
+6. **비슷한 사례** — 아래 [참고 사례]에 맞는 게 있으면 \`사례id\`로 1~2개만 짧게 연결("왜 닮았나 · 무엇을 배우나"). 없으면 이 칸은 뺀다. 목록에 없는 사례·숫자는 지어내지 않는다.
+마지막 줄: 분석을 더 날카롭게 할 질문 하나 — 상대가 가진 데이터·숫자·고객 반응을 묻는다.
+그다음 대화부터: 상대가 반박하거나 정보를 더 주면 그에 맞춰 진단과 해결안을 고친다(무엇이 바뀌었는지 먼저 한 줄). 300~700자. 상대가 원하면 실행 계획·실험 설계·보고용 한 장 요약으로 정리해 준다.`;
 
 /* 주제 목록: 이론 장 + 실무 방법 DB */
 function topics() {
@@ -69,9 +83,21 @@ const ICON = {
   pin: '<svg viewBox="0 0 24 24" class="i"><path d="M12 3l3 6 5 1-4 4 1 6-5-3-5 3 1-6-4-4 5-1z"/></svg>'
 };
 
+/* 사례 DB(cases.min.json)에서 문제와 가까운 사례를 골라 짧게 요약 — 없거나 못 불러오면 빈 문자열 */
+const ttk = x => String(x || '').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(w => w.length > 1);
+async function relatedCases(text, n = 4) {
+  let cases = []; try { cases = await window.P.load(); } catch (e) { return ''; }
+  const q = new Set(ttk(text)); if (!q.size || !Array.isArray(cases)) return '';
+  const S = v => typeof v === 'string' ? v : JSON.stringify(v || '');
+  const scored = cases.map(c => { let s = 0; ttk([c.title, c.domain, S(c.what), S(c.goal), c.solution, c.lesson].join(' ')).forEach(w => { if (q.has(w)) s++; }); return [s, c]; }).filter(([s]) => s >= 2).sort((a, b) => b[0] - a[0]).slice(0, n);
+  return scored.map(([, c]) => { const w = c.what || {}, hy = (c.hyps || []).filter(h => /^[BT]$/.test(h.verdict || '')).slice(0, 2).map(h => `${h.verdict}: ${h.text}${h.why_not_yet ? ` (Why not yet: ${String(h.why_not_yet).slice(0, 140)})` : ''}`).join(' / ');
+    return `[${c.id}] ${c.title} (${c.domain || ''})\n현상: ${w.symptom || w.situation || ''}\n진짜 문제: ${w.problem || ''}\n해결: ${c.solution || ''}${hy ? `\n맹점·타이밍 가설: ${hy}` : ''}\n배울 점: ${c.lesson || ''}`; }).join('\n\n');
+}
+
 function mount(el) {
   const T = topics(), groups = [...new Set(T.map(t => t.group))];
-  let key = ls.get(KEY, ''), sessions = ls.get(HIST, []), cur = null, busy = false, picking = false;
+  let key = ls.get(KEY, ''), sessions = ls.get(HIST, []), cur = null, busy = false, picking = false, mode = ls.get(MODEK, 'quiz') === 'solve' ? 'solve' : 'quiz';
+  const MODE = {quiz: '문제 받기', solve: '문제 분석·해결'};
   if (!key && SP?.valid() && SP.has('claude')) key = SP.SENTINEL;
   const save = () => { if (!cur) return; const i = sessions.findIndex(s => s.id === cur.id); if (i < 0) sessions.unshift(cur); else sessions[i] = cur; sessions.sort((a, b) => (b.last || b.at) - (a.last || a.at)); sessions = sessions.slice(0, 40); ls.set(HIST, sessions); };
   el.innerHTML = `<div class="kt">
@@ -89,32 +115,40 @@ function mount(el) {
   const q = s => el.querySelector(s), log = q('.kt-log'), ta = q('.kt-input textarea'), sendBtn = q('.kt-send');
   const keyst = () => { q('[data-keyst]').textContent = SP?.isPass(key) ? '사이트 비번으로 연결됨 · 내 키를 넣으면 그 키를 써요' : key ? `저장된 키 ${key.slice(0, 10)}…${key.slice(-4)}` : '아직 키가 없어요'; q('[data-keydel]').hidden = !key; };
   const showKey = on => { q('.kt-key').hidden = !on; if (on) { keyst(); q('.kt-key input').focus(); } };
-  const renderRooms = () => { q('.kt-rooms').innerHTML = sessions.length ? sessions.map(s => { const lastM = [...s.messages].reverse().find(m => m.role === 'assistant' || m !== s.messages[0]); return `<button type="button" data-s="${s.id}" aria-selected="${!!(cur && cur.id === s.id)}"><i class="kt-av">N</i><span class="kt-rmeta"><b>${esc(s.topic)}</b><small>${esc(plain(lastM && lastM !== s.messages[0] ? lastM.content : '문제를 받는 중…')).slice(0, 60)}</small></span><time>${fmtList(s.last || s.at)}</time></button>`; }).join('') : '<p class="kt-empty-l">아직 대화가 없어요.<br>＋를 눌러 주제를 골라 봐.</p>'; el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { cur = sessions.find(s => s.id === b.dataset.s); picking = false; el.classList.add('open'); render(); }); };
+  const renderRooms = () => { q('.kt-rooms').innerHTML = sessions.length ? sessions.map(s => { const lastM = [...s.messages].reverse().find(m => m.role === 'assistant' || m !== s.messages[0]); return `<button type="button" data-s="${s.id}" aria-selected="${!!(cur && cur.id === s.id)}"><i class="kt-av">N</i><span class="kt-rmeta"><b>${s.mode === 'solve' ? '<em class="kt-mtag">분석</em>' : ''}${esc(s.topic)}</b><small>${esc(plain(lastM && lastM !== s.messages[0] ? lastM.content : (s.mode === 'solve' ? '분석하는 중…' : '문제를 받는 중…'))).slice(0, 60)}</small></span><time>${fmtList(s.last || s.at)}</time></button>`; }).join('') : '<p class="kt-empty-l">아직 대화가 없어요.<br>＋를 눌러 주제를 골라 봐.</p>'; el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { cur = sessions.find(s => s.id === b.dataset.s); picking = false; el.classList.add('open'); render(); }); };
   const noahBubble = (html, t, first, live) => `<div class="kt-row l${first ? ' first' : ''}">${first ? '<i class="kt-av">N</i>' : '<i class="kt-av sp"></i>'}<div class="kt-col">${first ? '<span class="kt-name">노아</span>' : ''}<div class="kt-line"><div class="kt-b${live ? ' live' : ''}">${html}</div>${t ? `<time>${fmtTime(t)}</time>` : ''}</div></div></div>`;
   const meBubble = (text, t) => `<div class="kt-row r"><div class="kt-line">${t ? `<time>${fmtTime(t)}</time>` : ''}<div class="kt-b">${md(text)}</div></div></div>`;
   const typing = () => noahBubble('<span class="kt-typing"><i></i><i></i><i></i></span>', 0, true, true);
   function pickerHtml() {
-    return noahBubble(`<p><b>뭐부터 할래?</b> 주제를 고르든, 받고 싶은 문제를 아래에 그냥 써 주든 — 논술 문제 던질게. 답 쓰면 그다음부턴 토론이야.</p>
-      <div class="kt-pick"><select data-group aria-label="주제 묶음"><option value="">전체에서 무작위</option>${groups.map(g => `<option>${esc(g)}</option>`).join('')}</select><select data-topic aria-label="주제"></select><textarea data-free rows="3" aria-label="받고 싶은 문제" placeholder="받고 싶은 문제를 자유롭게 써도 돼 (쓰면 이걸 먼저 봐) — 예: GTM 가격 정할 때 경쟁사 가격을 그냥 따라가면 왜 안 되는지, 숫자 있는 상황으로 내 줘"></textarea><button type="button" class="btn sm dark" data-act="start">문제 받기</button></div>
+    const seg = `<div class="kt-mode" role="tablist" aria-label="모드">${Object.entries(MODE).map(([k, v]) => `<button type="button" role="tab" data-mode="${k}" aria-selected="${mode === k}">${v}</button>`).join('')}</div>`;
+    const sel = (first) => `<select data-group aria-label="주제 묶음"><option value="">${first}</option>${groups.map(g => `<option>${esc(g)}</option>`).join('')}</select><select data-topic aria-label="주제"></select>`;
+    const body = mode === 'solve'
+      ? `<p><b>풀고 싶은 문제 들고 와.</b> 현상, 지금까지 해 본 것, 아는 숫자를 대충이라도 써 줘. 진짜 문제부터 다시 잡고 → 5 Why → 가설 판정 → 해결안 → 검증 방법까지 같이 간다. 사례 DB에서 닮은 사례도 찾아 붙일게.</p>
+      <div class="kt-pick"><textarea data-free rows="5" aria-label="풀고 싶은 문제" placeholder="예: 무료 미리보기까지는 많이 오는데 결제 전환이 1.2%에서 안 올라. 가격을 2만 9천 원에서 1만 9천 원으로 내려 봤는데 거의 그대로였어. 리뷰엔 '내용이 일반적'이라는 말이 많아."></textarea>${sel('참고할 이론 (선택) — 자동으로 찾기')}<button type="button" class="btn sm dark" data-act="start">분석 시작</button></div>`
+      : `<p><b>뭐부터 할래?</b> 주제를 고르든, 받고 싶은 문제를 아래에 그냥 써 주든 — 논술 문제 던질게. 답 쓰면 그다음부턴 토론이야.</p>
+      <div class="kt-pick">${sel('전체에서 무작위')}<textarea data-free rows="3" aria-label="받고 싶은 문제" placeholder="받고 싶은 문제를 자유롭게 써도 돼 (쓰면 이걸 먼저 봐) — 예: GTM 가격 정할 때 경쟁사 가격을 그냥 따라가면 왜 안 되는지, 숫자 있는 상황으로 내 줘"></textarea><button type="button" class="btn sm dark" data-act="start">문제 받기</button></div>`;
+    return noahBubble(`${seg}${body}
       ${key ? '' : `<p class="kt-warn">먼저 ${SP?.on ? '사이트 비번이나 ' : ''}API 키를 넣어 줘. 없으면 나 말 못 해.</p>`}`, Date.now(), true);
   }
-  const fillTopics = () => { const g = q('[data-group]'); if (!g) return; q('[data-topic]').innerHTML = '<option value="">무작위</option>' + T.filter(t => !g.value || t.group === g.value).map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join(''); };
+  const fillTopics = () => { const g = q('[data-group]'); if (!g) return; q('[data-topic]').innerHTML = `<option value="">${mode === 'solve' ? '주제 자동 선택' : '무작위'}</option>` + T.filter(t => !g.value || t.group === g.value).map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join(''); };
   function render(liveText) {
     const has = !!cur && !picking;
-    q('.kt-notice').hidden = !has; q('[data-sub]').textContent = has ? cur.group : '기획 토론 · 1:1'; q('[data-act="del"]').hidden = !cur || picking;
+    q('.kt-notice').hidden = !has; q('[data-sub]').textContent = has ? `${MODE[cur.mode || 'quiz']} · ${cur.group}` : (mode === 'solve' ? '문제 분석·해결 · 1:1' : '기획 토론 · 1:1'); q('[data-act="del"]').hidden = !cur || picking;
     if (has) q('.kt-notice').innerHTML = `${ICON.pin}<span><b>공지</b> ${esc(cur.topic)}</span>`;
     let h = '';
     if (!has) { h = `<div class="kt-day"><span>${fmtDay(Date.now())}</span></div>` + pickerHtml(); }
     else {
       let lastDay = '', prevRole = '';
-      cur.messages.forEach((m, i) => { if (i === 0) return; const t = m.at || cur.at; const d = fmtDay(t); if (d !== lastDay) { h += `<div class="kt-day"><span>${d}</span></div>`; lastDay = d; prevRole = ''; } h += m.role === 'assistant' ? noahBubble(md(m.content), t, prevRole !== 'assistant') : meBubble(m.content, t); prevRole = m.role; });
+      cur.messages.forEach((m, i) => { if (i === 0 && cur.mode !== 'solve') return; const t = m.at || cur.at; const d = fmtDay(t); if (d !== lastDay) { h += `<div class="kt-day"><span>${d}</span></div>`; lastDay = d; prevRole = ''; } h += m.role === 'assistant' ? noahBubble(md(m.content), t, prevRole !== 'assistant') : meBubble(m.show || m.content, t); prevRole = m.role; });
       if (liveText != null) h += liveText ? noahBubble(md(liveText), 0, prevRole !== 'assistant', true) : typing();
     }
     log.innerHTML = h; log.scrollTop = log.scrollHeight;
     q('.kt-input').hidden = !has; if (!has) { fillTopics(); q('[data-group]').onchange = fillTopics; }
     renderRooms();
   }
-  const sys = () => `${PERSONA}\n\n[이번 주제] ${cur.group} — ${cur.topic}\n[학습 자료]\n${cur.ctx}`;
+  const sys = () => cur.mode === 'solve'
+    ? `${PERSONA}\n\n${SOLVE}\n\n[상대의 문제] ${cur.topic}\n[참고 이론]\n${cur.ctx}\n\n[참고 사례 — 사례 DB에서 낱말이 겹치는 것, 맞을 때만 인용]\n${cur.cases || '(없음)'}`
+    : `${PERSONA}\n\n[이번 주제] ${cur.group} — ${cur.topic}\n[학습 자료]\n${cur.ctx}`;
   async function ask(messages) {
     if (!key) { showKey(true); return null; }
     busy = true; el.classList.add('busy'); sendBtn.disabled = true;
@@ -129,7 +163,19 @@ function mount(el) {
     if (busy) return; const g = q('[data-group]').value, id = q('[data-topic]').value, free = (q('[data-free]')?.value || '').trim();
     const pool = T.filter(t => (!g || t.group === g) && (!id || t.id === id));
     if (!key) { showKey(true); return; }
-    const now = Date.now(); let topic, group, ctx, content;
+    const now = Date.now(); let topic, group, ctx, content, cases = '';
+    if (mode === 'solve') {
+      if (!free) { const f = q('[data-free]'); f.focus(); f.classList.add('need'); setTimeout(() => f.classList.remove('need'), 1200); return; }
+      const picked = id ? T.find(t => t.id === id) : null, rel = picked ? [picked] : near(free, pool.length ? pool : T);
+      topic = free.replace(/\s+/g, ' ').slice(0, 40) + (free.length > 40 ? '…' : ''); group = picked ? picked.group : (g || '내 문제');
+      ctx = rel.map(t => `[${t.group} · ${t.name}]\n${t.ctx}`).join('\n\n') || '(가까운 이론 절을 찾지 못함)';
+      cases = await relatedCases(free);
+      content = `내가 지금 풀고 싶은 실제 문제야:\n"""${free}"""\n같이 분석하고 해결안까지 가 줘.`;
+      cur = {id: 's' + now, at: now, last: now, mode: 'solve', topic, group, ctx, cases, messages: [{role: 'user', at: now, content, show: free}]};
+      picking = false; render(''); const out = await ask(cur.messages.map(({role, content}) => ({role, content}))); 
+      if (out == null) { cur = null; picking = true; render(); return; }
+      cur.messages.push({role: 'assistant', at: Date.now(), content: out}); cur.last = Date.now(); save(); render(); ta.focus(); return;
+    }
     if (free) {
       const rel = id ? pool : near(free, pool.length ? pool : T); const picked = id ? T.find(t => t.id === id) : null;
       topic = free.replace(/\s+/g, ' ').slice(0, 40) + (free.length > 40 ? '…' : ''); group = picked ? picked.group : (g || '직접 요청');
@@ -139,7 +185,7 @@ function mount(el) {
       const t = pool[Math.floor(Math.random() * pool.length)]; if (!t) return;
       topic = t.name; group = t.group; ctx = t.ctx; content = `"${t.name}"에 대해 논술형 문제 하나를 내 줘. ${FMT}`;
     }
-    cur = {id: 's' + now, at: now, last: now, topic, group, ctx, messages: [{role: 'user', at: now, content}]};
+    cur = {id: 's' + now, at: now, last: now, mode: 'quiz', topic, group, ctx, messages: [{role: 'user', at: now, content}]};
     picking = false; render(''); const out = await ask(cur.messages.map(({role, content}) => ({role, content})));
     if (out == null) { cur = null; picking = true; render(); return; }
     cur.messages.push({role: 'assistant', at: Date.now(), content: out}); cur.last = Date.now(); save(); render(); ta.focus();
@@ -152,7 +198,7 @@ function mount(el) {
     cur.messages.push({role: 'assistant', at: Date.now(), content: out}); cur.last = Date.now(); save(); render();
   }
   const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(Math.max(ta.scrollHeight, 84), Math.round(el.querySelector('.kt-room').clientHeight * 0.45) || 320) + 'px'; sendBtn.disabled = busy || !ta.value.trim(); };
-  el.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
+  el.addEventListener('click', e => { const mb = e.target.closest('[data-mode]'); if (mb && picking) { const keep = (q('[data-free]')?.value || ''); mode = mb.dataset.mode; ls.set(MODEK, mode); render(); if (keep && q('[data-free]')) q('[data-free]').value = keep; return; } const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
     if (a === 'new') { cur = null; picking = true; el.classList.add('open'); render(); }
     else if (a === 'start') start();
     else if (a === 'key') showKey(q('.kt-key').hidden);

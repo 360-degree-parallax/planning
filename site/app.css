@@ -687,3 +687,47 @@ svg.curve{max-height:220px}
   .kt-pick select,.kt-pick textarea,.kt-key input{font-size:16px}
   .kt-pick select{width:100%}
 }
+
+/* 사주 시장조사 (market.html) */
+.mk-tabs{display:flex;gap:4px;overflow-x:auto;margin:20px 0 0;padding:8px 0;position:sticky;top:48px;z-index:5;background:var(--bg);scrollbar-width:none}
+.mk-tabs::-webkit-scrollbar{display:none}
+.mk-tabs button{flex:none;height:34px;padding:0 14px;border:1px solid var(--line2);border-radius:17px;background:var(--bg);color:var(--t2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.mk-tabs button[aria-selected=true]{background:var(--dark);border-color:transparent;color:var(--ondark)}
+.mk-lead{margin:18px 0 4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;font-size:15px;line-height:1.7;font-weight:600}
+.mk-b{margin:28px 0 0}.mk-b h3{margin:0 0 10px;font-size:16px}
+.mk-bnote{margin:8px 0 0;font-size:13px;color:var(--t3)}.mk-bnote a,.mk-src a,.mk-note a,.mk-t a{color:var(--accent);font-weight:600}
+.mk-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.mk-kpi{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:12px;background:var(--surface)}
+.mk-kpi b{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--t1)}.mk-kpi span{font-size:13px;color:var(--t2)}.mk-kpi small{font-size:11px;color:var(--t3)}
+.mk-tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.mk-t,.mk-heat{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.mk-t th,.mk-t td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mk-t thead th{background:var(--surface);font-size:12.5px;color:var(--t2);font-weight:700;white-space:nowrap}
+.mk-t tbody th{font-weight:700;color:var(--t1);min-width:120px}
+.mk-t tr:last-child>*{border-bottom:0}
+.mk-bars{display:grid;gap:6px}
+.mk-bar{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13.5px}
+.mk-bar .k{color:var(--t1)}.mk-bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.mk-bar .track{height:14px;border-radius:7px;background:var(--surface);overflow:hidden}
+.mk-bar .track i{display:block;height:100%;border-radius:7px;background:var(--accent)}
+.mk-heat th,.mk-heat td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mk-heat thead th{background:var(--surface);font-size:12px;color:var(--t2)}
+.mk-heat tbody th{text-align:left;padding-left:12px;font-weight:700}
+.mk-heat tr:last-child>*{border-bottom:0}
+.mk-heat .l0,.mk-legend .l0{color:var(--t3)}
+.mk-heat .l1,.mk-legend .l1{background:light-dark(#eef4ff,#1b2433)}
+.mk-heat .l2,.mk-legend .l2{background:light-dark(#dbe7ff,#203152)}
+.mk-heat .l3,.mk-legend .l3{background:light-dark(#b9d0ff,#29457a)}
+.mk-heat .l4,.mk-legend .l4{background:light-dark(#7ea8fb,#3560b0);color:light-dark(#0b2a66,#fff)}
+.mk-heat .l5,.mk-legend .l5{background:light-dark(#2d71f7,#5b93ff);color:#fff;font-weight:700}
+.mk-legend{margin:8px 0 0;font-size:12px;color:var(--t3)}.mk-legend span{display:inline-block;padding:2px 8px;border-radius:5px;margin-right:4px;color:var(--t1)}
+.mk-list{margin:0;padding-left:20px;font-size:14.5px;line-height:1.75}.mk-list li{margin:4px 0}
+.mk-note{padding:12px 16px;border-radius:10px;background:var(--warn-soft);font-size:13.5px;line-height:1.7}
+.mk-src{margin:32px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--t3)}
+@media(max-width:640px){.mk-bar{grid-template-columns:minmax(0,1fr) 56px;row-gap:2px}.mk-bar .k{grid-column:1/-1}.mk-kpi b{font-size:19px}.mk-tabs{top:44px}}
+/* 노아 모드 선택 */
+.kt-mode{display:inline-flex;gap:2px;padding:3px;margin:0 0 8px;border-radius:9px;background:var(--surface)}
+.kt-mode button{height:30px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:var(--t2);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.kt-mode button[aria-selected=true]{background:var(--bg);color:var(--t1);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.kt-mtag{display:inline-block;margin-right:5px;padding:0 5px;border-radius:4px;background:var(--dark);color:var(--ondark);font-style:normal;font-size:11px;font-weight:700;vertical-align:1px}
+.kt-pick textarea.need{border-color:var(--no);box-shadow:0 0 0 2px var(--no-soft)}
