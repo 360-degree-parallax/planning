@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>try{var t=localStorage.getItem('plan-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>기획 공부 — 청월당 운세 상담 고도화</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 달밤 남색 + 한지빛 종이. 한 줄로 흐르는 보고서 위에 큰 도식 두 개(이슈트리·매트릭스)를 띄운다. */
+:root{
+  --bg:#f4f5f8; --paper:#ffffff; --ink:#151b2e; --ink2:#4a5270; --ink3:#7b829c;
+  --line:#dde1ea; --line2:#c6ccda; --night:#132552; --moon:#b9781a; --moon-soft:#f6ead4;
+  --a:#2f5cc4; --b:#8a5a12; --c:#7b3fa8; --d:#0f7a68; --e:#b03a3a; --f:#55607a;
+  --a-s:#e7eefc; --b-s:#f7eddb; --c-s:#f1e7f8; --d-s:#dff3ee; --e-s:#f9e6e6; --f-s:#eceef3;
+  --user:#132552; --add:#b9781a;
+  --q1:#eef3fb; --q2:#f7f1e6; --q3:#f3f4f7; --q4:#f8f8fa;
+  --f-disp:"Gowun Batang","Nanum Myeongjo",serif; --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1122; --paper:#131a30; --ink:#e7eaf3; --ink2:#b2b9cf; --ink3:#838ba5; --line:#242d48; --line2:#323d5e; --night:#9db4ec; --moon:#e3a64a; --moon-soft:#3a2d17;
+  --a:#7fa2f0; --b:#e0b066; --c:#c193e6; --d:#5fd0b8; --e:#f08c8c; --f:#a3acc4;
+  --a-s:#1b2747; --b-s:#33280f; --c-s:#2c1d3c; --d-s:#12322d; --e-s:#3a1c1f; --f-s:#20283c;
+  --user:#9db4ec; --add:#e3a64a; --q1:#172243; --q2:#2a2414; --q3:#171d31; --q4:#141a2c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1122; --paper:#131a30; --ink:#e7eaf3; --ink2:#b2b9cf; --ink3:#838ba5; --line:#242d48; --line2:#323d5e; --night:#9db4ec; --moon:#e3a64a; --moon-soft:#3a2d17;
+  --a:#7fa2f0; --b:#e0b066; --c:#c193e6; --d:#5fd0b8; --e:#f08c8c; --f:#a3acc4;
+  --a-s:#1b2747; --b-s:#33280f; --c-s:#2c1d3c; --d-s:#12322d; --e-s:#3a1c1f; --f-s:#20283c;
+  --user:#9db4ec; --add:#e3a64a; --q1:#172243; --q2:#2a2414; --q3:#171d31; --q4:#141a2c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.7 var(--f-body);word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
+a{color:var(--a)}
+h1,h2{font-family:var(--f-disp);font-weight:700;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.35}
+h3{margin:0;font-size:16px;line-height:1.5}
+p{margin:0}
+.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--moon)}
+.muted{color:var(--ink3)}
+section{padding-top:64px}
+.sec-head{display:grid;gap:8px;margin-bottom:22px;max-width:72ch}
+.sec-head p{color:var(--ink2)}
+
+/* hero */
+.hero{padding-top:56px;display:grid;gap:18px;max-width:80ch}
+.hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.25}
+.hero h1 em{font-style:normal;color:var(--moon)}
+.hero .lead{font-size:17px;color:var(--ink2);max-width:66ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--ink3)}
+.meta b{color:var(--ink2);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line2);color:var(--ink2);background:var(--paper)}
+.badge i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.badge.user i{background:var(--user)}.badge.add i{background:var(--add)}
+
+/* now flow */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+.flow > div{padding:16px 14px;border-right:1px solid var(--line);position:relative;display:grid;gap:4px;align-content:start;min-width:0}
+.flow > div:last-child{border-right:0}
+.flow .n{font:500 11px/1 var(--f-mono);color:var(--ink3)}
+.flow b{font-size:14px}
+.flow span{font-size:12.5px;color:var(--ink2);line-height:1.55}
+.flow > div.warn{background:var(--moon-soft)}
+.flow > div:not(:last-child)::after{content:"";position:absolute;right:-7px;top:22px;width:12px;height:12px;background:var(--paper);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg);z-index:1}
+.flow > div.warn:not(:last-child)::after{background:var(--moon-soft)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.fact{padding:12px 14px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;color:var(--ink2)}
+.fact b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+
+/* root cause */
+.root{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+.whys{list-style:none;margin:0;padding:0;display:grid;gap:0;border-left:2px solid var(--line2)}
+.whys li{position:relative;padding:8px 0 8px 22px;font-size:14px;color:var(--ink2)}
+.whys li::before{content:attr(data-n);position:absolute;left:-12px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:1px solid var(--line2);font:500 11px/20px var(--f-mono);text-align:center;color:var(--ink3)}
+.whys li.core{color:var(--ink);font-weight:600}
+.whys li.core::before{background:var(--night);border-color:var(--night);color:var(--paper)}
+.goal{border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+.goal table{width:100%;border-collapse:collapse;font-size:13.5px}
+.goal th,.goal td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.goal thead th{font-size:12px;color:var(--ink3);font-weight:600;background:var(--bg)}
+.goal tr:last-child>*{border-bottom:0}
+.goal td.new{color:var(--ink);font-weight:600}
+
+/* issue tree */
+.tree-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:26px 22px}
+.tree{display:grid;grid-template-columns:200px 240px minmax(320px,1fr);min-width:820px;align-items:stretch}
+.t-root{display:flex;align-items:center;padding-right:28px;position:relative}
+.t-root .node{background:var(--night);color:var(--paper);border:0;padding:16px;border-radius:12px;font-family:var(--f-disp);font-size:16px;line-height:1.45;font-weight:700}
+.t-root::after{content:"";position:absolute;right:0;top:50%;width:28px;border-top:2px solid var(--line2)}
+.t-branches{display:grid;gap:14px;grid-column:2 / span 2;border-left:2px solid var(--line2);padding-left:0}
+.t-row{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:center;position:relative}
+.t-row::before{content:"";position:absolute;left:0;top:50%;width:20px;border-top:2px solid var(--line2)}
+.t-br{margin-left:20px;margin-right:24px;position:relative}
+.t-br::after{content:"";position:absolute;right:-24px;top:50%;width:24px;border-top:2px solid var(--line2)}
+.t-br .node{border-left:4px solid var(--c0);background:var(--c1)}
+.t-leaves{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 10px 12px;border-left:2px solid var(--line2)}
+.node{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--paper);font:inherit;color:inherit;cursor:pointer}
+.node small{display:block;font:500 11px/1.3 var(--f-mono);color:var(--ink3);letter-spacing:.04em}
+.node b{font-size:14px;line-height:1.4;font-weight:600}
+.leaf{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);border-radius:999px;padding:5px 11px 5px 6px;background:var(--paper);font:inherit;font-size:13px;color:var(--ink);cursor:pointer;line-height:1.3;max-width:100%;text-align:left}
+.leaf .id{font:500 11px/1 var(--f-mono);padding:4px 6px;border-radius:999px;color:#fff;background:var(--c0);flex:none}
+.leaf.add{border-style:dashed;border-color:var(--add)}
+.leaf:hover,.node:hover{box-shadow:0 0 0 2px var(--c0, var(--a)) inset}
+.leaf:focus-visible,.node:focus-visible,.dot:focus-visible,button:focus-visible{outline:2px solid var(--moon);outline-offset:2px}
+.tree-note{margin-top:10px;font-size:12.5px;color:var(--ink3)}
+
+/* matrices */
+.mx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:20px}
+.card > header{display:grid;gap:4px;margin-bottom:14px}
+.card > header p{font-size:13.5px;color:var(--ink2)}
+/* segment 2x2 */
+.seg{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);gap:8px}
+.seg .yl{display:flex;flex-direction:column;justify-content:center;font-size:12px;color:var(--ink3);text-align:center;line-height:1.35}.seg .yl b{color:var(--ink2);font-weight:600}.seg .yh{grid-column:1 / -1;font-size:12px;color:var(--ink3)}
+.seg .xl{grid-column:2 / span 2;display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);align-items:center}
+.seg .xl b,.seg .yl b{color:var(--ink2);font-weight:600}
+.quad{border-radius:12px;padding:14px;display:grid;gap:8px;align-content:start;min-width:0;border:1px solid var(--line)}
+.quad.q-a{background:var(--q1)}.quad.q-b{background:var(--q2)}.quad.q-c{background:var(--q3)}.quad.q-d{background:var(--q4)}
+.quad .who{font-size:13px;font-weight:700;color:var(--ink)}
+.quad .need{font-size:12.5px;color:var(--ink2);line-height:1.55}
+.quad .door{display:flex;flex-wrap:wrap;gap:5px}
+.quad .door span{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--paper);border:1px solid var(--line2);color:var(--ink2)}
+.quad .price{font:500 12px/1.3 var(--f-mono);color:var(--moon)}
+.quad button.leaf{justify-self:start}
+.paths{margin-top:14px;display:grid;gap:6px;font-size:13px;color:var(--ink2)}
+.paths div{display:flex;gap:8px;align-items:baseline}
+.paths .arr{font:500 12px var(--f-mono);color:var(--moon);flex:none}
+/* priority svg */
+.mx-svg{width:100%;height:auto;display:block}
+.mx-svg .qbg1{fill:var(--q1)} .mx-svg .qbg2{fill:var(--q2)} .mx-svg .qbg3{fill:var(--q3)} .mx-svg .qbg4{fill:var(--q4)}
+.mx-svg .axis{stroke:var(--line2);stroke-width:1.5}
+.mx-svg .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.mx-svg text{fill:var(--ink2);font-family:var(--f-body);font-size:12px}
+.mx-svg .qlabel{font-family:var(--f-disp);font-size:15px;font-weight:700;fill:var(--ink)}
+.mx-svg .qsub{font-size:11px;fill:var(--ink3)}
+.mx-svg .alabel{font-size:12px;fill:var(--ink3);font-weight:600}
+.mx-svg .dot{cursor:pointer}
+.mx-svg .dot circle{stroke:var(--paper);stroke-width:2}
+.mx-svg .dot text{font:600 11px var(--f-mono);fill:var(--ink)}
+.mx-svg .dot:hover circle{r:11}
+.rank{margin-top:14px;display:grid;gap:6px;counter-reset:r}
+.rank button{display:grid;grid-template-columns:26px 44px minmax(0,1fr);gap:8px;align-items:center;width:100%;text-align:left;font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--paper);color:var(--ink);cursor:pointer}
+.rank button::before{counter-increment:r;content:counter(r);font:500 12px var(--f-mono);color:var(--moon)}
+.rank .id{font:500 11px var(--f-mono);color:#fff;background:var(--c0);border-radius:999px;padding:3px 0;text-align:center}
+.rank em{font-style:normal;color:var(--ink3);font-size:12.5px}
+
+/* filters + idea cards */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin-bottom:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar button{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--paper);color:var(--ink2);font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.bar button i{width:8px;height:8px;border-radius:50%;background:var(--c0,var(--ink3))}
+.bar button[aria-pressed="true"]{background:var(--night);border-color:var(--night);color:var(--paper)}
+.ideas{display:grid;gap:14px}
+.idea{border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden;scroll-margin-top:70px;transition:box-shadow .25s}
+.idea.hit{box-shadow:0 0 0 3px var(--moon)}
+.idea > header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:16px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--c1),transparent 60%)}
+.idea .tag{font:500 12px/1 var(--f-mono);color:#fff;background:var(--c0);padding:6px 8px;border-radius:8px}
+.idea h3{font-family:var(--f-disp);font-size:18px}
+.idea .sub{font-size:12.5px;color:var(--ink3);margin-top:2px}
+.idea .src{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.idea .src.user{background:var(--user);color:var(--paper)}.idea .src.add{background:var(--moon-soft);color:var(--moon);border:1px solid var(--add)}
+.idea .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.idea .col{padding:16px 18px;display:grid;gap:14px;align-content:start;min-width:0}
+.idea .col + .col{border-left:1px solid var(--line)}
+.lbl{font:500 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.idea ol.w{margin:0;padding-left:20px;font-size:13.5px;color:var(--ink2);display:grid;gap:3px}
+.idea ol.w li:last-child{color:var(--ink);font-weight:600}
+.sowhat{padding:12px 14px;border-radius:10px;background:var(--moon-soft);font-size:14px;font-weight:600;color:var(--ink);line-height:1.6}
+.wny{font-size:13.5px;color:var(--ink2)}
+.tails{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:t}
+.tails li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:13.5px;color:var(--ink2);line-height:1.6}
+.tails li::before{counter-increment:t;content:counter(t);width:22px;height:22px;border-radius:6px;background:var(--c1);color:var(--c0);font:600 11px/22px var(--f-mono);text-align:center}
+.tails b{color:var(--ink);font-weight:600}
+.cases{display:flex;flex-wrap:wrap;gap:5px}
+.cases code{font:500 11.5px var(--f-mono);padding:2px 7px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--ink2)}
+
+/* extra list */
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.extra .card{padding:16px}
+.extra h3{font-family:var(--f-disp);font-size:16px;margin-bottom:8px}
+.extra ol{margin:0;padding-left:20px;font-size:13.5px;color:var(--ink2);display:grid;gap:4px}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.exp div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);font-size:13.5px;color:var(--ink2)}
+.exp b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+.foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);display:grid;gap:6px}
+
+@media (max-width:900px){
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr))}.flow > div:nth-child(3){border-right:0}.flow > div:nth-child(-n+3){border-bottom:1px solid var(--line)}.flow > div::after{display:none}
+  .root,.mx-grid{grid-template-columns:1fr}
+  .idea .body{grid-template-columns:1fr}.idea .col + .col{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .flow{grid-template-columns:1fr 1fr}.flow > div{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)}.flow > div:nth-child(2n){border-right:0!important}
+  .idea > header{grid-template-columns:auto minmax(0,1fr)}.idea .src{grid-column:2;justify-self:start}
+  .seg{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+.sitenav{display:flex;gap:2px;overflow-x:auto;padding:0 max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--paper);scrollbar-width:none}
+.sitenav::-webkit-scrollbar{display:none}
+.sitenav a{flex:none;display:flex;align-items:center;height:46px;padding:0 12px;font-size:14px;font-weight:600;color:var(--ink3);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.sitenav a:hover{color:var(--ink2)}.sitenav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--moon)}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="기획 공부 사이트">
+  <a href="index.html">이론</a><a href="reports.html">시장 리포트</a><a href="db.html">기획 사례</a><a href="saju.html">사주 DB</a><a href="market.html">사주 시장</a><a href="cw-chat.html" aria-current="page">채팅 개선 지도</a><a href="noah.html">노아</a><a href="framework.html">프레임워크</a>
+</nav>
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">청월당 · 운세 상담 · 개선 아이디어 지도</span>
+    <h1>질문이 생기는 순간마다,<br>그 크기에 맞는 <em>입구와 값</em>을</h1>
+    <p class="lead">캐릭터 채팅 '운세 상담'을 비로그인으로 볼 수 있는 화면·API·화면 코드까지 뜯어 보고, planning 사례 DB의 방법론(5 Why → 문제 재정의 → 가설·Why not yet → So what → 이슈트리 → 파레토)으로 아이디어를 정리했습니다.</p>
+    <div class="meta"><span><b>조사일</b> 2026-11-30</span><span><b>근거</b> 사례 DB 30건</span><span><b>아이디어</b> 18개 × 꼬리 5개 + 한 줄 26개</span></div>
+    <div class="legend"><span class="badge user"><i></i>요청에 적힌 아이디어</span><span class="badge add"><i></i>새로 찾은 아이디어</span></div>
+  </header>
+
+  <section id="now">
+    <div class="sec-head"><span class="eyebrow">지금 구조</span><h2>캐릭터는 '리포트를 사야 열리는 방'이다</h2><p>로그인하지 않으면 6명 모두 '미획득 캐릭터'로 내려옵니다. 상담은 리포트 구매 뒤에만 시작됩니다.</p></div>
+    <div class="flow" role="list">
+      <div role="listitem"><span class="n">01</span><b>캐릭터 고르기</b><span>6명 · 프로필(생일·성격·취미·스토리) · 대기 영상</span></div>
+      <div role="listitem" class="warn"><span class="n">02</span><b>잠금 화면</b><span>대사 한 줄 → "먼저 내 인연을 살펴보세요" 구매 모달</span></div>
+      <div role="listitem"><span class="n">03</span><b>연결 리포트 구매</b><span>3만 원대. 캐릭터당 1~4개 상품</span></div>
+      <div role="listitem"><span class="n">04</span><b>첫 상담 무료</b><span>"첫 상담은 무료로 시작해요"</span></div>
+      <div role="listitem"><span class="n">05</span><b>질문당 복채</b><span>가격은 서버 값(로그인해야 보임). 실패 시 미차감</span></div>
+      <div role="listitem"><span class="n">06</span><b>충전</b><span>"복채가 부족해요 → 충전하기"</span></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>대화 형식</b>기본은 비주얼노벨형(한 줄씩 넘김). 토글하면 채팅형. 지난 말은 채팅형에서만 이어 보임</div>
+      <div class="fact"><b>답과 함께 오는 것</b>감정별 영상 클립 · 추천 질문 · 대화 제목</div>
+      <div class="fact"><b>이미 심은 측정 이벤트 11종</b>카드 선택 → 상담 클릭 → 방 생성 → 질문 → 답 보기 → 복채 사용 → 충전 · 추천 질문 선택 · 이어하기</div>
+      <div class="fact"><b>모르는 것 (로그인 필요)</b>질문당 복채 가격 · 무료 질문 수 · 충전 단위 · 실제 답 품질 · 전환율</div>
+    </div>
+  </section>
+
+  <section id="root">
+    <div class="sec-head"><span class="eyebrow">문제 재정의</span><h2>현상은 "채팅 결제가 적다", 진짜 문제는 "질문과 결제 단위가 어긋난다"</h2></div>
+    <div class="root">
+      <ol class="whys">
+        <li data-n="1">왜 채팅 상담 매출이 작을까? 채팅까지 오는 사람이 리포트 구매자뿐이다.</li>
+        <li data-n="2">왜 구매자뿐인가? 캐릭터가 상품 구매로만 '획득'되고, 구매 전엔 잠금 화면만 보인다.</li>
+        <li data-n="3">왜 잠가 뒀을까? (추정) 명식·리포트 맥락이 있어야 답이 좋고, 무료 원가를 막고, 3만 원 리포트를 지키려고.</li>
+        <li data-n="4">왜 그게 문제인가? 질문 하나에 3천 원 낼 사람, 다 읽고 질문이 남은 사람, 답만 빨리 원하는 사람의 지갑이 비어 있다.</li>
+        <li data-n="5" class="core">'남은 질문'이 생기는 시점마다 그 크기에 맞는 가장 작은 결제 단위와 입구가 없다.</li>
+      </ol>
+      <div class="goal">
+        <table>
+          <thead><tr><th></th><th>처음 목표</th><th>다시 쓴 목표</th></tr></thead>
+          <tbody>
+            <tr><th>목표</th><td>캐릭터 채팅으로 추가 매출</td><td class="new">질문이 생기는 모든 순간에 그 질문 크기의 값으로 답을 사게 하고, 캐릭터와의 관계로 다시 오게 한다</td></tr>
+            <tr><th>북극성</th><td>복채 충전액</td><td class="new">고객당 누적 결제액 (리포트 + 채팅)</td></tr>
+            <tr><th>선행</th><td>—</td><td>질문 진입률 · 무료→유료 질문 전환율 · 1인당 유료 질문 수 · 추천 질문 선택률 · 7일 재방문</td></tr>
+            <tr><th>가드레일</th><td>—</td><td>리포트 매출(잠식 여부) · 답 만족도·환불 문의 · 질문당 모델 원가</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tree">
+    <div class="sec-head"><span class="eyebrow">이슈트리</span><h2>고객당 누적 결제를 늘리는 여섯 갈래</h2><p>가지를 빠짐없이, 겹치지 않게 나눴습니다. 아이디어를 누르면 아래 상세 카드로 갑니다. 점선 테두리는 새로 찾은 아이디어입니다.</p></div>
+    <div class="tree-scroll"><div class="tree" id="treeEl"></div></div>
+    <p class="tree-note">가로로 밀어서 볼 수 있습니다 (좁은 화면).</p>
+  </section>
+
+  <section id="matrix">
+    <div class="sec-head"><span class="eyebrow">2×2 매트릭스</span><h2>누구에게 어떤 입구를, 무엇부터</h2><p>왼쪽은 요청에 적힌 네 가지 경우를 '리포트 결제 횟수 × 원하는 답'으로 놓은 세그먼트 지도, 오른쪽은 전체 아이디어를 '빨리 할 수 있나 × 효과가 큰가'로 놓은 우선순위 지도입니다.</p></div>
+    <div class="mx-grid">
+      <article class="card">
+        <header><span class="eyebrow">세그먼트 지도</span><h3>리포트 결제 횟수 × 원하는 답</h3><p>칸마다 진입 위치(어디에 버튼을 두나)와 값이 다릅니다. 지금은 오른쪽 두 칸 중 일부에만 입구가 있습니다.</p></header>
+        <div class="seg" id="segEl"></div>
+        <div class="paths">
+          <div><span class="arr">A1 → A4</span><span>한 문제로 시작한 사람이 질문을 반복하면 복채 묶음으로</span></div>
+          <div><span class="arr">A1 → 리포트</span><span>한 문제 답 끝에 "이 고민의 3년 흐름은 리포트에서" + 쓴 만큼 할인</span></div>
+          <div><span class="arr">A2 → A3</span><span>열람 중 한 문제가 열람 뒤 깊은 풀이로</span></div>
+          <div><span class="arr">A4 → 리포트</span><span>질문 10개가 쌓이면 '내 상담 노트' 요약 리포트로 업셀</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <header><span class="eyebrow">우선순위 지도</span><h3>속도 × 임팩트</h3><p>점을 누르면 상세로 갑니다. 점수는 정성 판단(1~5)입니다.</p></header>
+        <svg class="mx-svg" id="mxSvg" viewBox="0 0 560 470" role="img" aria-label="아이디어 우선순위 2x2 매트릭스"></svg>
+        <div class="rank" id="rankEl"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="ideas">
+    <div class="sec-head"><span class="eyebrow">아이디어별 분석</span><h2>5 Why · So what · Why not yet · 꼬리 아이디어 5개</h2><p>Why not yet은 "왜 지금까지 아무도(우리도) 안 했나"입니다. 장벽이 보여야 그게 진짜 기회인지 판단할 수 있습니다.</p></div>
+    <div class="bar" id="barEl" role="toolbar" aria-label="갈래 거르기"></div>
+    <div class="ideas" id="ideasEl"></div>
+  </section>
+
+  <section id="extra">
+    <div class="sec-head"><span class="eyebrow">더 찾은 것</span><h2>한 줄 아이디어 26개</h2></div>
+    <div class="extra" id="extraEl"></div>
+  </section>
+
+  <section id="test">
+    <div class="sec-head"><span class="eyebrow">기획 의도 확인 실험</span><h2>'리포트를 사야 대화'가 맞는지, 캐릭터 한 명으로 4주</h2><p>캐릭터 1명(예: 시아)만 '리포트 없이 1문 2,900원'을 열고 나머지와 비교합니다. 잠식인지 사다리인지 숫자로 가립니다.</p></div>
+    <div class="exp">
+      <div><b>① 그 캐릭터 경유 리포트 구매 수</b>줄면 잠식, 늘면 사다리</div>
+      <div><b>② 고객당 누적 결제</b>북극성. 줄지 않아야 확대</div>
+      <div><b>③ 1문 구매자의 30일 내 리포트 전환율</b>입구가 사다리로 작동하는가</div>
+      <div><b>④ 질문당 모델 원가</b>1문 가격이 원가를 덮는가</div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>로그인·결제는 하지 않고 공개 화면과 API, 화면 코드만 봤습니다. 질문 가격·무료 횟수·답 품질을 확인하면 우선순위가 바뀔 수 있습니다. 아이디어의 효과 크기와 매트릭스 점수는 모두 가설입니다.</p>
+    <p>근거 사례 id는 planning 저장소 사례 DB(<code>python3 tools/find_case.py --show id</code>) 기준입니다. 글 버전: <a href="https://github.com/360-degree-parallax/planning/blob/main/docs/qa/2026-11-30-cheongwoldang-chat-ideas.md" target="_blank" rel="noopener">docs/qa/2026-11-30-cheongwoldang-chat-ideas.md</a> · 시장조사 요약: <a href="market.html">사주 시장</a></p>
+  </footer>
+</div>
+
+<script>
+const BR = {
+  A:{n:'누가 · 언제 들어오나', s:'진입 · 세그먼트'},
+  B:{n:'무엇을 · 얼마에 파나', s:'상품 · 재화'},
+  C:{n:'어떻게 보여 주나', s:'UX · 연출'},
+  D:{n:'답의 질', s:'프롬프트 · 근거'},
+  E:{n:'신뢰 · 안전 · 운영', s:'환불 · 미성년 · 19금'},
+  F:{n:'측정 · 실험', s:'퍼널 · A/B'}
+};
+const COL = k => `var(--${k.toLowerCase()})`, SOFT = k => `var(--${k.toLowerCase()}-s)`;
+
+const I = [
+ {id:'A1',br:'A',src:'user',t:'결제 전, 한 문제에 3천 원 내는 고객의 입구',sub:'리포트 0회 · 빠른 한 문제',sp:3,im:5,
+  why:['왜 3만 원 리포트를 안 사나? 전체 분석은 필요 없고 지금 고민 하나만 풀고 싶다.','왜 하나만? 고민이 구체적이다("그 사람 연락 올까", "이직 지금 해도 될까").','왜 리포트로는 안 되나? 범위가 넓고 비싸서 내 고민 하나에 비해 과하다.','왜 지금은 대화를 못 하나? 캐릭터가 리포트 구매로만 열린다.','고민의 크기(한 문제)에 맞는 지갑 단위가 없다.'],
+  so:'리포트를 안 산 사람에게도 "생년월일 + 질문 1개 = 3천 원대" 입구를 열고, 대화 중 자연스럽게 리포트로 올린다.',
+  wny:'① 명식·리포트 맥락 없이 답하면 품질이 떨어지고 무료 GPT 사주와 구분이 안 된다 ② 3만 원 리포트가 3천 원으로 잠식될까 걱정 ③ 질문당 원가와 남용. 셋 다 실험으로 확인할 수 있는 걱정이다. 잠식은 채팅→리포트 전환율로, 품질은 명식 입력 필수로 막는다.',
+  tails:[['첫 질문 990원 입구','생년월일 → 명식표 무료 → 질문 1개 990~2,900원. 답 끝에 "이 고민의 3년 흐름은 리포트에서"'],['답 70% 공개 + 나머지 질문권','결론·시기는 보여 주고 "왜·어떻게"는 잠금'],['캐릭터별 무료 맛보기 한 마디','잠금 대사 다음 "생일만 알려 주면 오늘 한 줄 봐줄게"로 명식부터 받기'],['질문권에 리포트 할인 쿠폰 동봉','3천 원 쓴 사람에게 리포트 3천 원 할인 — 잠식이 아니라 사다리'],['캐릭터×주제 한 문제 상품','홍연 "그 사람 속마음 1문", 시아 "팩폭 1문"을 홈·광고 소재로']],
+  cases:['justanswer','costar-ask','sajuai','hul-shakti','keen-psychic']},
+ {id:'A2',br:'A',src:'user',t:'리포트 열람 중, 3만 원은 부담스러운 추가 질문',sub:'리포트 1회 · 읽는 중',sp:3,im:4.5,
+  why:['왜 열람 중에 질문이 생기나? 연애·재물·건강을 넓게 다루니 "그래서 내 경우는?"이 생긴다.','왜 바로 못 묻나? 다른 리포트를 또 사야 하거나 채팅 입구가 리포트 안에 안 보인다.','왜 그 순간이 중요한가? 궁금증은 읽는 그 문단에서 가장 크고, 다 읽으면 식는다.','왜 놓치나? 리포트(웹툰)와 채팅이 다른 화면·다른 흐름이다.','질문이 생기는 그 문단에 질문 버튼이 없다.'],
+  so:'리포트 문단마다 "이거 더 물어보기" 버튼을 두고, 그 문단을 맥락으로 채팅방을 바로 연다.',
+  wny:'리포트(웹툰 컷)와 채팅이 서로 다른 시스템이라 문단 단위 연결이 어렵다(구조적 장벽). 리포트 몰입을 깨지 않을까 하는 걱정도 있다.',
+  tails:[['문단 옆 "이 부분 물어보기" 칩','그 문단 요약이 첫 메시지로 들어간 채팅방'],['리포트 끝 "남은 질문 3개" 자동 제안','이미 있는 추천 질문 이벤트 활용, 1개 무료'],['영역별 미니 질문권','연애·커리어·재물·건강 중 하나 "영역 1문" 2,900원'],['리포트 구매자 전용 질문가','같은 질문도 30% 싸게 — 리포트를 살 이유 하나 더'],['읽기 진행률 트리거','60% 이상 읽은 사람에게만 "여기까지 읽고 궁금한 거 있지?" (A/B)']],
+  cases:['costar-ask','perplexity-cite','kakaopage','duolingo-explain']},
+ {id:'A3',br:'A',src:'user',t:'리포트 열람 후, 추가 질문을 더 깊게 · 빠르게',sub:'리포트 1회 · 다 읽은 뒤',sp:3.5,im:3.6,
+  why:['왜 5,000원 추가 질문이 아쉬운가? 답이 얕거나 느리다고 느낀다.','왜 얕게 느끼나? 일반론으로 끝나고 내 상황(상대·시기·조건)을 짚지 않는다.','왜 일반론이 되나? 질문이 넓은데 캐릭터가 되묻지 않고 바로 답한다.','왜 빠르게도 원하나? 사건이 진행 중이다(연락 대기, 면접 직전).','같은 5,000원 안에 깊이와 속도의 선택지가 없다.'],
+  so:'추가 질문을 "빠른 답"과 "깊은 풀이" 두 가지로 나누고, 깊은 풀이는 되묻기 → 상황 설정 → 시기·행동까지 가게 만든다.',
+  wny:'한 가지 가격·한 가지 형식이 운영과 프롬프트 관리가 쉽다. 깊이를 나누면 빠른 답이 성의 없어 보일 위험이 있다.',
+  tails:[['두 단 가격','빠른 답(결론+시기 2,900원) / 깊은 풀이(되묻기 2번 + 시나리오 + 할 일 7,900원)'],['후속 질문 1회 무료 포함','"그럼 이건?"을 한 번 더 — 이어지면 다음 결제가 쉽다'],['답 끝 체크리스트','"이번 주 할 일 3개" 카드 → 보관함 저장'],['진행 중 사건 모드','"지금 기다리는 중" 선택 시 시기·신호·하지 말 것 위주 + 3일 뒤 알림'],['불만족이면 다른 캐릭터 시점 무료','시아(팩폭)·흑월(신점) 시점으로 한 번 더 — 환불 대신 재답변']],
+  cases:['keen-psychic','tight-reunion','intercom-fin','playtoon']},
+ {id:'A4',br:'A',src:'user',t:'웹툰은 필요 없고 질문만 명확한, 채팅 다회 결제 고객',sub:'리포트 0회 · 깊게 · 반복',sp:2,im:4.5,
+  why:['왜 웹툰이 필요 없나? 사주를 여러 번 봤거나 결론만 빨리 원한다.','왜 여러 번 쓰나? 고민이 계속 생긴다(연애 진행 중, 직장 고민).','왜 가성비를 따지나? 무료 GPT 사주·990원 사주와 비교한다.','왜 지금은 못 쓰나? 채팅을 쓰려면 3만 원 리포트를 먼저 사야 한다.','채팅이 본 상품인 고객을 위한 독립 입구와 묶음이 없다.'],
+  so:'리포트 없이 "생년월일 + 복채 충전"만으로 쓰는 채팅 전용 입구를 열고, 묶음 할인으로 가성비를 보여 준다.',
+  wny:'리포트 잠식 걱정, 무료 GPT 대비 차별점(명식 정확도·캐릭터·기억)을 가격표로 설명 못 함. 종량형은 원가가 이용량에 비례해 수익 관리가 어렵다.',
+  tails:[['복채 묶음 사다리','10문 / 30문 / 100문, 많이 살수록 1문 단가 하락'],['명식 고정 + 기억을 화면에','대화 위 명식표 고정, "지난번에 말한 그 사람" 기억 표시'],['30일 질문 패스','단건 구매 원칙에 맞춰 기간형 대신 유효기간 묶음'],['채팅 전용 캐릭터 1명','리포트 없이 바로 대화 — 잠식 실험을 캐릭터 단위로'],['채팅 기록 → 상담 노트 리포트','질문 10개가 쌓이면 요약 웹툰·PDF를 유료 업셀']],
+  cases:['crack-kr','zeta-vs-crack','hellobot','crack-memory','naver-expert']},
+ {id:'A5',br:'A',src:'add',t:'사건이 생긴 날 다시 오게 — 트리거 상담',sub:'재방문 엔진',sp:2,im:4,
+  why:['왜 재구매가 적나? 리포트는 한 번 읽으면 끝이다.','왜 다시 안 오나? 다시 올 이유는 새 사건인데,','왜 그때 못 잡나? 사건이 생긴 순간에 우리가 없다.','왜 없나? 리포트 속 시기·사건 정보가 알림으로 이어지지 않는다.','고객의 인생 사건과 상담 입구가 연결돼 있지 않다.'],
+  so:'"연락 왔어 / 면접 붙었어 / 헤어졌어" 사건 버튼으로 그 상황 상담을 바로 연다. 리포트가 예고한 시기가 오면 캐릭터가 먼저 부른다.',
+  wny:'푸시·알림 동의와 빈도 조절이 어렵고(스팸 위험), 리포트의 시기 데이터를 구조화해 두지 않았을 수 있다.',
+  tails:[['예고 시기 도래 알림','"홍연: 네가 말한 그 달이야"'],['사건 버튼 6종','연락 · 만남 · 고백 · 이별 · 면접 · 계약'],['3일 뒤 결과 체크','맞으면 신뢰, 다르면 무료 재해석'],['기념일·생일 상담','관계·나이 전환점'],['시즌 캐릭터 이벤트','연말·신년·설 수요 달력에 맞춰']],
+  cases:['kakaopage','jeomsin','duolingo-explain']},
+ {id:'A6',br:'A',src:'add',t:'둘이 함께 · 선물 — 관계를 상품으로',sub:'바이럴 · 정확도',sp:1.5,im:3.5,
+  why:['상담 고민의 81%가 "그 사람"인데,','상대는 우리 서비스 밖에 있다.','상대 정보는 고객 추측뿐이다.','그래서 정확도가 떨어지고 바이럴도 없다.','고민의 반쪽(상대)이 제품 밖에 있다.'],
+  so:'상대를 초대해 궁합·커플 상담방을 여는 링크와, 친구에게 복채를 선물하는 기능.',
+  wny:'상대 동의·제3자 생년월일 개인정보. 재회·짝사랑처럼 상대에게 알리기 싫은 고민이 많아 익명 초대와 선물로 우회해야 한다.',
+  tails:[['커플방','둘이 같은 캐릭터에게 질문, 답은 각자에게 다르게'],['복채 선물 카드','생일·위로'],['친구 초대 시 양쪽 1문 무료','초대 보상'],['"우리 사이 궁합" 공유 카드','결론 한 컷'],['단체방','친구 3명 연애운 비교(경쟁사 그룹 궁합 4,900원 참고)']],
+  cases:['venmo','sajuai','forceteller']},
+ {id:'B1',br:'B',src:'user',t:'질문권을 따로 만들고 리포트에 끼워 주기',sub:'요청 01의 상품화',sp:3,im:4,
+  why:['왜 질문권이 필요한가? 지금은 리포트를 사야만 대화가 열린다.','왜 그게 막히나? 대화만 원하는 사람에게 3만 원이 입장료가 된다.','왜 끼워 주기인가? 리포트 구매자에게 질문 몇 개를 주면 채팅 습관이 생긴다.','왜 습관이 중요한가? 무료로 써 본 질문이 다음 유료 질문의 문턱을 낮춘다.','대화의 입장권과 리포트가 한 덩어리로 묶여 있다.'],
+  so:'질문권을 독립 상품으로 만들고, 리포트에는 질문 2~3개를 끼워 줘 채팅으로 이어지게 한다.',
+  wny:'지금 구조는 "첫 상담 무료"로 이미 끼워 주기를 일부 하고 있다. 독립 질문권은 잠식 걱정 때문에 미뤄졌을 것이다.',
+  tails:[['리포트 + 질문 3개 묶음','리포트 결제 화면 가운데 "추천" 칸'],['질문권 단독 3장 묶음','리포트 없는 입구'],['남은 질문권 리포트 전환','안 쓴 질문권을 리포트 할인으로'],['선물 가능한 질문권','A6과 연결'],['유효기간 알림','만료 7일 전 캐릭터가 부름']],
+  cases:['costar-ask','justanswer','amazon-prime']},
+ {id:'B2',br:'B',src:'add',t:'가격 사다리 — 990원부터 3.7만 원까지',sub:'업셀 · 다운셀',sp:2.5,im:4,
+  why:['가격이 리포트(3만)와 질문당 두 칸뿐이다.','싼 걸 원하는 사람은 안 사고,','깊은 걸 원하는 사람은 아쉽다.','가격이 고객 가치 차이를 못 담는다.','가격 사다리가 두 칸뿐이다.'],
+  so:'990원(한 줄) → 2,900원(빠른 답) → 7,900원(깊은 풀이) → 1.9만(주제 미니 리포트) → 3.7만(정통) → 묶음. 각 칸에서 위·아래로 이동 버튼.',
+  wny:'상품이 많아지면 선택 피로·운영 복잡. 그래서 "추천" 한 칸 강조로 단순화한다(경쟁사 묶음 3단 가운데 추천 패턴).',
+  tails:[['채팅 쓴 만큼 리포트 할인','3문 쓴 사람에게'],['리포트 산 사람 질문 할인','A2와 연결'],['리포트 + 질문 5개 묶음','객단가'],['시즌 패키지','신년운세 + 질문 3개'],['미사용 복채 리포트 전환','남은 돈이 다음 구매로']],
+  cases:['crack-pricing','amazon-prime','costar-ask']},
+ {id:'B4',br:'B',src:'add',t:'캐릭터 "획득"을 수집 동기로',sub:'잠금을 벽에서 목표로',sp:2.5,im:3,
+  why:['"미획득 캐릭터" 잠금은','지금은 벽처럼 보인다.','벽은 이탈을 만든다.','같은 장치도 모으는 재미면 동기가 된다.','잠금이 "못 쓴다"로 보이지 "얻을 수 있다"로 보이지 않는다.'],
+  so:'잠금 캐릭터에도 무료 한 마디·호감도·획득 조건을 보여 주고, 리포트 구매를 "캐릭터 획득" 서사로 바꾼다.',
+  wny:'게임화가 사주의 진지함을 해칠까 걱정. 확률형으로 가면 사행성 검토 위험 — 확률 없이 조건 획득만.',
+  tails:[['획득 조건 표시','"홍연 = 연애비책·재회비책·궁합 중 하나"'],['호감도','대화 수에 따라 해금 대사·코스튬'],['6명 모두 획득 시 단골 혜택','수집 완성 보상'],['획득 기념 첫 상담 연출','무료 첫 상담을 의식처럼'],['미획득 캐릭터 맛보기 대사 3개','무료로 관계 시작']],
+  cases:['chat-gacha-risk','fortnite','tight-ip']},
+ {id:'C1',br:'C',src:'user',t:'초반을 영상형 스토리텔링으로',sub:'캐릭터형 사주의 장점 살리기',sp:1.5,im:3,
+  why:['왜 스토리텔링이 약하게 느껴지나? 첫 화면이 프로필 카드와 대사 한 줄이다.','왜 약한가? 캐릭터가 누구고 왜 나를 봐주는지 이야기가 없다(스토리는 프로필 모달 안에 숨음).','왜 이야기가 필요하나? 고객은 "누가 봐 줬는지"로 신뢰와 재방문을 정한다.','왜 타이트는 되나? 몰입 영상 단계에서 캐릭터 세계로 먼저 들어간다.','캐릭터를 관계의 상대로 소개하는 첫 장면이 없다.'],
+  so:'첫 진입 10~20초를 캐릭터 등장 영상 + 이름 부르기 + 한 줄 공감으로 바꾸고, 프로필 스토리를 대화 속에 녹인다.',
+  wny:'영상 제작 비용·용량. 이미 대기 영상과 감정 클립이 있어 충분하다고 볼 수 있다. 영상이 길면 이탈한다는 걱정.',
+  tails:[['15초 등장 컷인 + 건너뛰기','첫 방문만 재생'],['캐릭터 세계관 공간','청월의 다실, 흑월의 신당을 배경으로 고정'],['이름 불러 주는 첫 대사','"을목이구나, 봄 나무" 같은 일간 기반 인사'],['캐릭터끼리 관계 설정','청월↔흑월 사제, 홍연↔소희 라이벌 — 교차 판매 이유'],['캐릭터 "오늘의 한 줄" 푸시','획득한 캐릭터가 오늘의 운세를 말투로']],
+  cases:['tight-ip','whif','elevator']},
+ {id:'C2',br:'C',src:'user',t:'채팅형을 기본으로, 스크롤로 지난 대화 보기',sub:'비주얼노벨은 선택 · A/B',sp:5,im:4,
+  why:['왜 불편한가? 기본이 한 줄씩 넘기는 비주얼노벨형이라 한 화면 글자가 적고, 지난 말은 버튼을 눌러 채팅모드로 바꿔야 보인다.','왜 문제인가? 상담은 다시 읽기가 핵심이다(시기·조건 확인).','왜 비주얼노벨형을 기본으로 했을까? 캐릭터 몰입·감정 영상을 살리려고(추정).','왜 충돌하나? 몰입은 첫 몇 문장에 필요하고, 정보 확인은 그 뒤 내내 필요하다.','몰입이 필요한 순간과 읽기가 필요한 순간을 한 형식으로 처리한다.'],
+  so:'기본은 채팅형(스크롤), 첫 인사·감정 고조 장면만 비주얼노벨 연출로 자동 전환 — 둘 중 하나가 아니라 장면별로.',
+  wny:'토글이 이미 있어 "원하면 바꾸면 된다"고 볼 수 있다. 그러나 대부분은 기본값을 그대로 쓴다. 기본값이 곧 제품이다.',
+  tails:[['A/B: 기본 채팅형 vs 비주얼노벨형','지표: 1인당 질문 수 · 답 끝까지 읽기 · 유료 전환'],['하이브리드 연출','첫 답·감정 클립 때만 전체 화면, 끝나면 채팅으로 접힘'],['답 접기·펼치기','요약 3줄 + 자세히'],['중요 문장 하이라이트·저장','시기·날짜·할 일 → 보관함 상담 노트'],['선택한 형식 기억','다음 방에도 유지']],
+  cases:['naver-webtoon','kakaopage']},
+ {id:'C3',br:'C',src:'user',t:'스탠딩 컷인에 감정·소품 컷 보강',sub:'"내 얘기잖아"를 그림으로',sp:2,im:3,
+  why:['왜 단조롭나? 대기 영상과 감정 클립 위주라 내 이야기와 연결된 그림이 없다.','왜 연결이 필요한가? 소름은 "내 얘기잖아"에서 나온다.','왜 어렵나? 답마다 그림을 만들면 비용·속도가 문제다.','왜 소품인가? 미리 만든 소품 세트를 답 내용에 맞춰 띄우면 싸고 빠르다.','답의 핵심 사실(시기·사람·물건)을 시각 신호로 바꾸는 장치가 없다.'],
+  so:'답의 키워드에 맞는 소품·감정 컷을 미리 만든 세트에서 골라 띄운다(답 1개당 1~2컷).',
+  wny:'감정 이벤트는 있지만 소품·상황 컷 체계는 없다. 컷 수가 늘면 제작·관리 비용.',
+  tails:[['소품 컷 30종','휴대폰 알림·반지·편지·통장·달력·부적'],['시기 카드','날짜가 나오면 달력 카드 + 캘린더 저장'],['감정 강도 3단계','팩폭·신점 장면의 긴장감'],['명식 오행 색 테마','내 사주 오행에 따라 배경 톤'],['공유용 한 컷','결론을 캐릭터 말풍선 이미지로']],
+  cases:['tight-ip','kakao-emoticon']},
+ {id:'D1',br:'D',src:'user',t:'상황을 설정하고 구체적으로 짚는 답 (신점사주식)',sub:'프롬프트 구조',sp:5,im:4.5,
+  why:['왜 얕게 느껴지나? 용어("편관이 강해서")는 나오는데 내 상황에 어떻게 나타나는지가 없다.','왜 상황이 빠지나? 질문에 상황 정보가 없고 되묻지 않고 일반론으로 답한다.','왜 신점사주는 좋았나? 부분마다 "이런 상황이라면"을 설정하고 장면으로 짚었다.','왜 효과적인가? 고객이 자기 경험을 대입해 "맞다"를 스스로 느낀다.','답의 뼈대가 용어 설명이지 "상황 → 신호 → 행동"이 아니다.'],
+  so:'답을 [명식 근거 1줄] → [이런 상황이라면 시나리오 2~3개] → [지금 볼 신호] → [할 일·하지 말 일] → [시기]로 고정하고, 정보가 모자라면 먼저 되묻는다.',
+  wny:'짧고 무난한 답이 원가·속도·안전에 유리하다. 구체적일수록 "틀렸다" 불만이 커질 위험 — 그래서 조건부 시나리오로 짚는 게 안전하면서 구체적이다.',
+  tails:[['답 템플릿 고정','근거 · 시나리오 · 신호 · 할 일 · 시기'],['캐릭터별 짚는 방식','청월=명리 근거, 흑월=장면 묘사, 시아=행동 지적, 홍연=상대 시점 대사'],['되묻기 1회 규칙','나이·관계 기간·마지막 연락이 없으면 선택지 3개로 먼저'],['맞았던 것 기억','고객이 "맞아"라고 한 부분을 다음 답의 근거로'],['금지 문장 목록','"노력하면 좋아져요" 같은 일반론, 의료·투자 단정, 보장 표현']],
+  cases:['tight-trust','gpt-saju-substitute','air-canada-bot','neda-tessa','perplexity-cite']},
+ {id:'D2',br:'D',src:'add',t:'내 명식 · 리포트 근거를 답에 표시',sub:'무료 GPT와 다른 점을 화면으로',sp:2.5,im:4,
+  why:['답이 일반론 같다.','내 명식·리포트를 근거로 쓰는지 안 보인다.','그래서 무료 GPT와 차이를 못 느낀다.','차이를 못 느끼면 다음 질문을 안 산다.','근거가 화면에 안 보인다.'],
+  so:'답마다 "근거: 일지 편관 · 2027 대운 전환(리포트 3장)" 같은 출처 칩을 달고, 누르면 리포트 해당 컷으로 이동.',
+  wny:'리포트와 채팅 데이터 연결, 근거 칩 디자인 비용.',
+  tails:[['근거 칩','답 끝 출처 표시'],['대화 상단 명식표 고정','내 사주가 늘 보이게'],['지난 상담 기억','"지난번 그 사람"'],['리포트 ↔ 채팅 양방향 링크','A2와 연결'],['근거 틀림 신고 → 무료 재답변','신뢰 회복']],
+  cases:['perplexity-cite','tight-trust','crack-memory']},
+ {id:'D3',br:'D',src:'add',t:'되묻기 · 선택지로 질문 좁히기',sub:'좋은 질문을 만드는 단계',sp:4.5,im:3.5,
+  why:['질문이 넓다("연애운 어때?").','그러면 답도 넓다.','만족이 낮다.','고객은 뭘 물어야 할지 모른다.','좋은 질문을 만드는 단계가 없다.'],
+  so:'첫 질문 전에 캐릭터가 선택지 3개로 상황을 좁히고(관계 단계·기간·원하는 답), 추천 질문을 상황별로 바꾼다.',
+  wny:'되묻기는 질문 수(=복채)를 늘려 보여 불만이 될 수 있다 — 되묻기는 무료로.',
+  tails:[['무료 되묻기 1회','복채 차감 없음'],['고민 유형 카드','속마음 · 재회 · 시기 · 선택'],['추천 질문 A/B','추천 질문 선택률 비교'],['좋은 질문 예시','"이렇게 물어보면 더 정확해"'],['질문 다듬기 버튼','내 문장을 좋은 질문으로']],
+  cases:['costar-ask','naver-expert']},
+ {id:'E1',br:'E',src:'add',t:'복채 실패 · 환불 · 무응답 처리',sub:'질문 단위 결제의 신뢰',sp:3.5,im:3,
+  why:['경쟁사 1점은 "돈 낸 뒤 실망"에서 나온다.','결과를 못 봄 · 값에 비해 적음 · 고객센터 무응답.','채팅은 질문마다 결제라 실망 지점이 더 많다.','질문 단위로 신뢰를 지켜야 한다.','질문 단위 결제에 질문 단위 신뢰 장치가 부족하다.'],
+  so:'답 실패 자동 미차감(이미 있음) + 연결 끊김 차감 시 답 도착 보장, 불만족 답 무료 재답변 1회, 질문별 복채 사용 내역.',
+  wny:'재답변 남용·원가 — 1일 1회·질문당 1회 한도로.',
+  tails:[['질문별 복채 사용 내역','투명성'],['불만족 재답변 1회','환불 대신'],['연결 끊김 답 도착 알림','차감된 돈의 결과 보장'],['미사용 복채 7일 철회 안내','디지털 콘텐츠 철회 규정'],['고위험 고민 사람 연결','하이브리드 상위 상품']],
+  cases:['zeta','air-canada-bot','hellobot']},
+ {id:'E2',br:'E',src:'add',t:'미성년 · 19금 · 민감 고민 · AI 표시',sub:'생년월일을 안전 장치로',sp:3,im:2.5,
+  why:['생년월일을 받는다.','미성년 여부를 안다.','미성년 결제는 취소 가능하고, 19금 캐릭터(은휘·소희) 접근 문제가 있다.','민감 고민(자해·건강·투자)에 AI가 단정하면 위험하다.','생년월일이라는 강한 신호를 안전 장치로 쓰는지 확인되지 않았다.'],
+  so:'생년월일 기준 미성년 결제 한도·19금 차단, 민감 고민 고정 안내, AI 상담 표시.',
+  wny:'로그인 뒤 확인 필요. 관련 규제가 최근에 생겼다(AI 기본법 2026-01).',
+  tails:[['미성년 결제 한도·취소 고지','법정대리인 동의'],['19금 캐릭터 성인 인증','은휘·소희'],['위기 키워드 감지','상담 기관 안내'],['"AI가 만든 상담" 표시','투명성'],['의료·투자 단정 금지','프롬프트 규칙']],
+  cases:['neda-tessa','zeta']},
+ {id:'F1',br:'F',src:'add',t:'이미 있는 이벤트로 퍼널 대시보드',sub:'모든 실험의 바닥',sp:4.5,im:3,
+  why:['개선안이 많다.','무엇부터 할지 모른다.','어디서 새는지 숫자가 없다.','이벤트는 이미 11종 심어져 있다.','측정은 있는데 퍼널로 묶여 있지 않다(추정).'],
+  so:'카드 선택 → 상담 클릭 → 방 생성 → 질문 → 답 보기 → 복채 사용 → 충전 7단 퍼널과 추천 질문 선택·이어하기를 캐릭터별로 본다.',
+  wny:'캐릭터 기능 출시 직후(이미지 등록 2026-11-10~18)라 데이터가 쌓이는 중일 것이다.',
+  tails:[['캐릭터별 퍼널','어느 캐릭터가 새나'],['무료 1문 → 유료 전환율','첫 무료의 효과'],['형식별 질문 수','C2 실험의 판정'],['추천 질문 선택률','D3 실험의 판정'],['7일 재방문 · 질문 간격','A5의 기준선']],
+  cases:['zeta-vs-crack','keen-psychic']}
+];
+
+const EXTRA = [
+ {t:'진입 · 유입', items:['리포트 결과 끝 "이 캐릭터와 더 이야기하기" 고정 바','광고 소재를 질문 하나로: "그 사람 연락 올까? 홍연에게 990원으로"','무료풀이 21종 끝에 캐릭터 무료 1문','오늘의 운세를 캐릭터 말투로 + "더 궁금한 거?" 1문','인플루언서 협업 영상에 캐릭터 무료 1문 코드','카톡 대화 분석(시아) 결과 → "이 사람 사주로 더 볼래?"','"재회운 프롬프트" 찾는 사람용 랜딩: 프롬프트 대신 명식 정확한 캐릭터','캐릭터 상담 SEO 페이지(질문 예시 + 답 미리보기)']},
+ {t:'상품 · 가격', items:['시간 기반 상담권(10분 = n문)으로 사람 상담과 가성비 비교','같은 질문 두 캐릭터 비교 답(청월 명리 vs 흑월 신점)','시즌 한정 캐릭터(신년·설·수능)','미사용 복채 만료 알림 + 리포트 전환','재회·속마음 집중 상담 30문 패키지']},
+ {t:'경험 · 연출', items:['첫 토큰을 빨리 + 타이핑·감정 클립으로 기다림 연출','캐릭터 목소리 음성 답(전화 상담 선호 흡수)','대화 요약 카드 자동 생성(상담 노트)','글자 크기·다크 모드·한 손 조작','질문 입력 도우미(예시 칩·음성 입력)']},
+ {t:'답의 질', items:['캐릭터별 금지어·말버릇·세계관 문서','답 품질 루브릭(구체성·근거·행동·시기) + 자동 채점','만세력 계산 근거 노출(절기 경계·시간 보정)','"맞았어요/아니었어요" 피드백을 개선 데이터로']},
+ {t:'운영 · 리스크', items:['질문당 원가 모니터링 + 긴 대화 자동 요약','무료 1문 재가입 악용 차단','고객센터 응답 시간 표시','사람 상담사 연결 상위 상품(하이브리드)']}
+];
+
+const RANK = [['C2','채팅형 기본 A/B','토글이 이미 있어 기본값만 바꾸면 됨'],['D1','답 템플릿 + 무료 되묻기(D3)','품질 불만의 뿌리, 원가 변화 작음'],['A2','리포트 끝·문단 "물어보기"','질문이 가장 큰 순간, 구매자 대상이라 잠식 걱정 없음'],['A1','결제 전 1문 입구(캐릭터 1명 시험)','새 지갑, 잠식은 실험으로 측정'],['F1','이벤트 퍼널 대시보드','모든 실험의 판정 기준']];
+
+const byId = Object.fromEntries(I.map(x=>[x.id,x]));
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const leaf = x => `<button type="button" class="leaf ${x.src}" style="--c0:${COL(x.br)}" data-go="${x.id}"><span class="id">${x.id}</span>${esc(x.t)}</button>`;
+
+/* 이슈트리 */
+document.getElementById('treeEl').innerHTML = `<div class="t-root"><div class="node" role="heading" aria-level="3">캐릭터 상담으로 고객당 누적 결제를 어떻게 늘릴까</div></div>
+<div class="t-branches">${Object.entries(BR).map(([k,b])=>`<div class="t-row"><div class="t-br"><div class="node" style="--c0:${COL(k)};--c1:${SOFT(k)}"><small>${k} · ${esc(b.s)}</small><b>${esc(b.n)}</b></div></div><div class="t-leaves">${I.filter(x=>x.br===k).map(leaf).join('')}</div></div>`).join('')}</div>`;
+
+/* 세그먼트 2x2 */
+const Q = [
+ {cls:'q-b',id:'A4',who:'리포트 0회 · 깊게 · 반복',need:'웹툰은 필요 없고 질문이 명확. 가성비로 여러 번',door:['채팅 전용 입구','복채 묶음'],price:'10/30/100문 묶음'},
+ {cls:'q-a',id:'A3',who:'리포트 1회+ · 깊게',need:'다 읽고 남은 질문을 더 깊게, 진행 중 사건이면 빠르게',door:['리포트 끝','보관함 다시 보기'],price:'빠른 2,900 / 깊은 7,900'},
+ {cls:'q-c',id:'A1',who:'리포트 0회 · 빠른 한 문제',need:'3만 원은 비싸고 3천 원은 낼 의사. 액션 포인트 하나',door:['잠금 화면','광고 랜딩','무료풀이 끝'],price:'990~2,900원 1문'},
+ {cls:'q-d',id:'A2',who:'리포트 1회+ · 빠른 한 문제',need:'읽는 중 연애·커리어·재물·건강 추가 질문, 3만 원은 부담',door:['리포트 문단 칩','읽기 60% 트리거'],price:'영역 1문 2,900원'}
+];
+const qd = q=>{const x=byId[q.id];return `<div class="quad ${q.cls}"><div class="who">${esc(q.who)}</div><div class="need">${esc(q.need)}</div><div class="door">${q.door.map(d=>`<span>${esc(d)}</span>`).join('')}</div><div class="price">${esc(q.price)}</div>${leaf(x)}</div>`};
+document.getElementById('segEl').innerHTML = `<div class="yh">세로: 원하는 답 · 가로: 리포트 결제 횟수</div><div class="yl"><b>깊게</b>반복</div>${qd(Q[0])}${qd(Q[1])}<div class="yl"><b>빠른</b>한 문제</div>${qd(Q[2])}${qd(Q[3])}<div></div><div class="xl" style="grid-column:2 / span 2"><b>0회</b><span>리포트 결제 횟수 →</span><b>1회 이상</b></div>`;
+
+
+/* 우선순위 SVG */
+(function(){
+  const svg=document.getElementById('mxSvg'), L=70,R=530,T=24,B=410, X=v=>L+(v-1)/4*(R-L), Y=v=>B-(v-1)/4*(B-T), mx=X(3), my=Y(3);
+  const off={D1:[10,-10],C2:[10,10],D3:[10,4],F1:[10,14],A1:[10,-8],A2:[-30,14],B1:[10,-10],E1:[10,4],A3:[10,14],A4:[10,-8],A5:[10,4],B2:[10,-10],D2:[10,12],B4:[10,4],E2:[10,4],C1:[10,4],C3:[10,-8],A6:[-30,-8]};
+  let h=`<rect class="qbg2" x="${L}" y="${T}" width="${mx-L}" height="${my-T}"/><rect class="qbg1" x="${mx}" y="${T}" width="${R-mx}" height="${my-T}"/><rect class="qbg4" x="${L}" y="${my}" width="${mx-L}" height="${B-my}"/><rect class="qbg3" x="${mx}" y="${my}" width="${R-mx}" height="${B-my}"/>`;
+  for(let v=1;v<=5;v++){h+=`<line class="grid" x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${B}"/><line class="grid" x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}"/><text x="${X(v)}" y="${B+16}" text-anchor="middle">${v}</text><text x="${L-10}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;}
+  h+=`<line class="axis" x1="${L}" y1="${B}" x2="${R}" y2="${B}"/><line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${B}"/><line class="axis" x1="${mx}" y1="${T}" x2="${mx}" y2="${B}" stroke-dasharray="5 4"/><line class="axis" x1="${L}" y1="${my}" x2="${R}" y2="${my}" stroke-dasharray="5 4"/>`;
+  h+=`<text class="qlabel" x="${R-10}" y="${T+22}" text-anchor="end">지금 바로</text><text class="qsub" x="${R-10}" y="${T+38}" text-anchor="end">빠르고 효과 큼</text>`;
+  h+=`<text class="qlabel" x="${L+10}" y="${T+22}">크게 걸기</text><text class="qsub" x="${L+10}" y="${T+38}">느리지만 효과 큼</text>`;
+  h+=`<text class="qlabel" x="${R-10}" y="${B-26}" text-anchor="end">틈틈이</text><text class="qsub" x="${R-10}" y="${B-10}" text-anchor="end">빠르지만 효과 작음</text>`;
+  h+=`<text class="qlabel" x="${L+10}" y="${B-26}">나중에</text><text class="qsub" x="${L+10}" y="${B-10}">느리고 효과 작음</text>`;
+  h+=`<text class="alabel" x="${(L+R)/2}" y="${B+40}" text-anchor="middle">속도 (빨리 할 수 있다 →)</text><text class="alabel" transform="translate(18 ${(T+B)/2}) rotate(-90)" text-anchor="middle">임팩트 (효과가 크다 →)</text>`;
+  I.forEach(x=>{const o=off[x.id]||[10,4];h+=`<g class="dot" data-go="${x.id}" tabindex="0" role="button" aria-label="${x.id} ${esc(x.t)}"><circle cx="${X(x.sp)}" cy="${Y(x.im)}" r="8" ${x.src==='add'?`fill="var(--paper)" style="stroke:${COL(x.br)};stroke-width:3"`:`fill="${COL(x.br)}"`}/><text x="${X(x.sp)+o[0]}" y="${Y(x.im)+o[1]}">${x.id}</text></g>`;});
+  svg.innerHTML=h;
+})();
+document.getElementById('rankEl').innerHTML = RANK.map(([id,t,w])=>`<button type="button" data-go="${id}" style="--c0:${COL(byId[id].br)}"><span class="id">${id}</span><span>${esc(t)} <em>· ${esc(w)}</em></span></button>`).join('');
+
+/* 아이디어 카드 */
+const card = x => `<article class="idea" id="i-${x.id}" data-br="${x.br}" style="--c0:${COL(x.br)};--c1:${SOFT(x.br)}">
+<header><span class="tag">${x.id}</span><div><h3>${esc(x.t)}</h3><p class="sub">${esc(BR[x.br].n)} · ${esc(x.sub)}</p></div><span class="src ${x.src}">${x.src==='user'?'요청 아이디어':'새로 찾음'}</span></header>
+<div class="body"><div class="col"><div><p class="lbl">5 Why</p><ol class="w">${x.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ol></div><div><p class="lbl">So what</p><p class="sowhat">${esc(x.so)}</p></div><div><p class="lbl">Why not yet</p><p class="wny">${esc(x.wny)}</p></div></div>
+<div class="col"><div><p class="lbl">꼬리 아이디어 5</p><ul class="tails">${x.tails.map(([a,b])=>`<li><span><b>${esc(a)}</b> — ${esc(b)}</span></li>`).join('')}</ul></div><div><p class="lbl">근거 사례</p><div class="cases">${x.cases.map(c=>`<code>${esc(c)}</code>`).join('')}</div></div></div></div></article>`;
+const ideasEl=document.getElementById('ideasEl'); ideasEl.innerHTML=I.map(card).join('');
+const bar=document.getElementById('barEl'); let cur='all';
+bar.innerHTML=`<button type="button" data-f="all" aria-pressed="true">전체 ${I.length}</button>`+Object.entries(BR).map(([k,b])=>`<button type="button" data-f="${k}" style="--c0:${COL(k)}" aria-pressed="false"><i></i>${k} ${esc(b.n)} ${I.filter(x=>x.br===k).length}</button>`).join('')+`<button type="button" data-f="add" aria-pressed="false" style="--c0:var(--add)"><i></i>새로 찾은 것 ${I.filter(x=>x.src==='add').length}</button>`;
+const applyF=f=>{cur=f;bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));ideasEl.querySelectorAll('.idea').forEach(el=>{const x=byId[el.id.slice(2)];el.hidden=!(f==='all'||x.br===f||(f==='add'&&x.src==='add'));});};
+bar.addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b)applyF(b.dataset.f);});
+
+document.getElementById('extraEl').innerHTML=EXTRA.map(g=>`<div class="card"><h3>${esc(g.t)}</h3><ol>${g.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div>`).join('');
+
+/* 이동 */
+const go=id=>{if(cur!=='all')applyF('all');const el=document.getElementById('i-'+id);if(!el)return;el.scrollIntoView({block:'start'});el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),1800);};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.dataset.go);}});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('g.dot[data-go]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(t.dataset.go);}});
+</script>
+
+</body>
+</html>
