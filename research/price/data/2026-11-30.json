@@ -1,0 +1,2121 @@
+{
+ "cheongwoldang": {
+  "2027-exam-bluemoonlady": {
+   "adult": false,
+   "category": "standard",
+   "kind": "BASIC",
+   "name": "청월아씨 수능운세",
+   "original_price": 15800,
+   "price": 7900,
+   "status": "PUBLISHED",
+   "tags": [
+    "사주",
+    "사주기타",
+    "자기개발"
+   ]
+  },
+  "adultcouple": {
+   "adult": true,
+   "category": "standard",
+   "kind": "BASIC",
+   "name": "29금 속궁합",
+   "original_price": 55000,
+   "price": 34700,
+   "status": "PUBLISHED",
+   "tags": [
+    "연애",
+    "궁합",
+    "사주",
+    "29금",
+    "성인"
+   ]
+  },
+  "adultlove": {
+   "adult": true,
+   "category": "standard",
+   "kind": "BASIC",
+   "name": "은휘의 29금 절정비책",
+   "original_price": 49500,
+   "price": 29700,
+   "status": "PUBLISHED",
+   "tags": [
+    "연애",
+    "성인",
+    "사주"
+   ]
+  },
+  "blackmoontotal": {
+   "adult": false,
+   "category": "premium",
+   "kind": "BASIC",
+   "name": "흑월도령 신점사주",
+   "original_price": 66400,
+   "price": 39700,
+   "status": "PUBLISHED",
+   "tags": [
+    "사주",
+    "종합"
+   ]
+  },
+  "bluemoonladysaju": {
+   "adult": false,
+   "category": "premium",
+   "kind": "SIGNATURE",
+   "name": "청월아씨 정통사주",
+   "original_price": 53400,
+   "price": 37400,
+   "status": "PUBLISHED",
+   "tags": [
+    "종합",
+    "사주"
+   ]
+  },
+  "bluemoonladysaju2027": {
+   "adult": false,
+   "category": "premium",
+   "kind": "BASIC",
+   "name": "청월아씨 평생사주",
+   "original_price": 62400,
+   "price": 37400,
+   "status": "PUBLISHED",
+   "tags": [
+    "사주",
+    "신규",
+    "종합"
+   ]
+  },
+  "calendar": {
+   "adult": false,
+   "category": "others",
+   "kind": "VIBE",
+   "name": "택일",
+   "original_price": 24500,
+   "price": 9800,
+   "status": "PUBLISHED",
+   "tags": [
+    "기타"
+   ]
+  },
+  "career": {
+   "adult": false,
+   "category": "standard",
+   "kind": "BASIC",
+   "name": "명월선생 커리어사주",
+   "original_price": 33000,
+   "price": 19700,
+   "status": "PUBLISHED",
+   "tags": [
+    "커리어",
+    "자기개발",
+    "사주"
+   ]
+  },
+  "children": {
+   "adult": false,
+   "category": "standard",
+   "kind": "BASIC",
+   "name": "청월아씨 자녀사주",
+   "original_price": 49500,
+   "price": 29700,
+   "status": "PUBLISHED",
+   "tags": [
+    "자녀",
+    "궁합",
+    "사주기타",
+    "사주"
+   ]
+  },
+  "cutoff": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "손절 사주",
+   "original_price": 9900,
+   "price": 4900,
+   "status": "PUBLISHED",
+   "tags": [
+    "사주",
+    "사주기타"
+   ]
+  },
+  "dating": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "다음 연애 디데이",
+   "original_price": 9900,
+   "price": 4900,
+   "status": "PUBLISHED",
+   "tags": [
+    "사주",
+    "연애",
+    "저가사주"
+   ]
+  },
+  "facepast": {
+   "adult": false,
+   "category": "others",
+   "kind": "SIGNATURE",
+   "name": "관상으로 보는 나의 전생",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "관상",
+    "전생"
+   ]
+  },
+  "fengshui": {
+   "adult": false,
+   "category": null,
+   "kind": "VIBE",
+   "name": "풍수지리 - 명당 터를 짚어주는 풍수지리",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "기타"
+   ]
+  },
+  "flirting": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "플러팅 사주",
+   "original_price": 9900,
+   "price": 4900,
+   "status": "PUBLISHED",
+   "tags": [
+    "사주",
+    "연애"
+   ]
+  },
+  "freeadultmind": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "29금 그 사람 속마음",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료연애"
+   ]
+  },
+  "freeafterbreak": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "환승연애 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료연애"
+   ]
+  },
+  "freeaftershock": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "후폭풍 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료재회"
+   ]
+  },
+  "freebias": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "최애와의 궁합",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료킬링타임"
+   ]
+  },
+  "freeboredom": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "권태기 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료연애"
+   ]
+  },
+  "freebreakup": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "이별수 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료연애",
+    "무료재회"
+   ]
+  },
+  "freeburnout": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "번아웃 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료자기관리"
+   ]
+  },
+  "freecareerchange": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "이직 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료커리어"
+   ]
+  },
+  "freecasanova": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "바람기 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료연애"
+   ]
+  },
+  "freecharm": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "타고난 매력 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료연애"
+   ]
+  },
+  "freecohabitation": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "동거 궁합",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료결혼",
+    "무료가정"
+   ]
+  },
+  "freecosplay": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "코스프레 추천",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료킬링타임"
+   ]
+  },
+  "freecrush": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "짝사랑 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료연애"
+   ]
+  },
+  "freecsat": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "수능 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료시험",
+    "무료수능"
+   ]
+  },
+  "freedate": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "데이트 코스 추천",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료연애"
+   ]
+  },
+  "freedebut": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "데뷔 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료킬링타임"
+   ]
+  },
+  "freedevil": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "여자의 악마 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료킬링타임"
+   ]
+  },
+  "freediet": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "다이어트 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료자기관리"
+   ]
+  },
+  "freedindin": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "자체발광 사주",
+   "original_price": 9900,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료킬링타임"
+   ]
+  },
+  "freedivorce": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "이혼수 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료결혼",
+    "무료가정"
+   ]
+  },
+  "freedopamine": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "도파민 중독 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료킬링타임"
+   ]
+  },
+  "freedrink": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "오늘의 주류 추천",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료킬링타임"
+   ]
+  },
+  "freefortuneflow": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "길흉화복 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료운세"
+   ]
+  },
+  "freegodseng": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "갓생 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료자기관리"
+   ]
+  },
+  "freegym": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "운동 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료자기관리"
+   ]
+  },
+  "freehero": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "초능력 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료킬링타임"
+   ]
+  },
+  "freehobby": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "취미 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료자기관리"
+   ]
+  },
+  "freehouse": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "부동산 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료재물운"
+   ]
+  },
+  "freeimmigration": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "이민 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료자기관리"
+   ]
+  },
+  "freeinterview": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "면접 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료커리어"
+   ]
+  },
+  "freelevel": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "내 사주는 상위 몇 %?",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료자기관리"
+   ]
+  },
+  "freelovecoaching": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "연애 주도권 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료연애"
+   ]
+  },
+  "freelunch": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "점메추 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료킬링타임"
+   ]
+  },
+  "freemarriagepath": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "비혼 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료결혼",
+    "무료가정"
+   ]
+  },
+  "freenobleman": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "사주 속 귀인",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료재물운"
+   ]
+  },
+  "freepass": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "시험 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료시험"
+   ]
+  },
+  "freepeach": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "도화살 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료연애",
+    "무료"
+   ]
+  },
+  "freepet": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "반려동물 추천 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료가이드"
+   ]
+  },
+  "freereputation": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "사회생활 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료커리어"
+   ]
+  },
+  "freereunion": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "재회 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료연애",
+    "무료재회"
+   ]
+  },
+  "freeroadmap": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "인생 가이드 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료자기관리"
+   ]
+  },
+  "freerofan": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "로판 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료킬링타임"
+   ]
+  },
+  "freesidejob": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "부업 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료커리어"
+   ]
+  },
+  "freesituationship": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "썸 궁합",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료연애"
+   ]
+  },
+  "freesocial": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "내 성격 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료자기관리"
+   ]
+  },
+  "freespending": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "지름신 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료킬링타임"
+   ]
+  },
+  "freestyling": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "스타일링 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료자기관리"
+   ]
+  },
+  "freetalk": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "선톡 타이밍 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료연애"
+   ]
+  },
+  "freetendency": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "연애 성향 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료연애"
+   ]
+  },
+  "freetruemind": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "속마음 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료연애"
+   ]
+  },
+  "freeturningpoint": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "전환기 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료자기관리"
+   ]
+  },
+  "freewealthguide": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "재테크 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료재물운"
+   ]
+  },
+  "freeyoungkk": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "영크크 사주",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "무료",
+    "무료킬링타임"
+   ]
+  },
+  "lottery": {
+   "adult": false,
+   "category": "others",
+   "kind": "VIBE",
+   "name": "사주 로또 - 로또 번호 예측 추천",
+   "original_price": 29800,
+   "price": 8900,
+   "status": "PUBLISHED",
+   "tags": [
+    "기타"
+   ]
+  },
+  "loveagain": {
+   "adult": false,
+   "category": "premium",
+   "kind": "BASIC",
+   "name": "홍연아씨 재회비책",
+   "original_price": 49500,
+   "price": 29700,
+   "status": "PUBLISHED",
+   "tags": [
+    "연애",
+    "궁합",
+    "사주"
+   ]
+  },
+  "marriage": {
+   "adult": false,
+   "category": "standard",
+   "kind": "BASIC",
+   "name": "백월아씨 결혼사주",
+   "original_price": 47000,
+   "price": 29700,
+   "status": "PUBLISHED",
+   "tags": [
+    "사주",
+    "궁합"
+   ]
+  },
+  "marriagething": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "결혼 조건 사주",
+   "original_price": 9900,
+   "price": 4900,
+   "status": "PUBLISHED",
+   "tags": [
+    "사주",
+    "궁합"
+   ]
+  },
+  "money": {
+   "adult": false,
+   "category": "standard",
+   "kind": "BASIC",
+   "name": "청월아씨 재물보감",
+   "original_price": 49500,
+   "price": 29700,
+   "status": "PUBLISHED",
+   "tags": [
+    "재물",
+    "자기개발",
+    "사주"
+   ]
+  },
+  "moongirl-2026": {
+   "adult": false,
+   "category": "standard",
+   "kind": "SIGNATURE",
+   "name": "2026년 월하소녀 올해의운세",
+   "original_price": 45000,
+   "price": 13900,
+   "status": "PUBLISHED",
+   "tags": [
+    "종합",
+    "신년",
+    "사주"
+   ]
+  },
+  "moongirl2027new": {
+   "adult": false,
+   "category": "premium",
+   "kind": "BASIC",
+   "name": "2027년 월하소녀 신년운세",
+   "original_price": 62400,
+   "price": 37400,
+   "status": "PUBLISHED",
+   "tags": [
+    "사주",
+    "신규",
+    "종합",
+    "신년운세"
+   ]
+  },
+  "mzshamantotal": {
+   "adult": false,
+   "category": "premium",
+   "kind": "BASIC",
+   "name": "MZ무당 시아의 팩폭점사.zip",
+   "original_price": 62400,
+   "price": 37400,
+   "status": "PUBLISHED",
+   "tags": [
+    "사주",
+    "종합"
+   ]
+  },
+  "naming": {
+   "adult": false,
+   "category": "standard",
+   "kind": "VIBE",
+   "name": "프리미엄 작명",
+   "original_price": 150000,
+   "price": 37400,
+   "status": "PUBLISHED",
+   "tags": [
+    "작명",
+    "기타"
+   ]
+  },
+  "naming-hanja": {
+   "adult": false,
+   "category": "standard",
+   "kind": "VIBE",
+   "name": "이름 한자 추천",
+   "original_price": 59000,
+   "price": 19800,
+   "status": "PUBLISHED",
+   "tags": [
+    "작명",
+    "기타"
+   ]
+  },
+  "naming-score": {
+   "adult": false,
+   "category": "standard",
+   "kind": "VIBE",
+   "name": "이름 풀이",
+   "original_price": 19898,
+   "price": 9900,
+   "status": "PUBLISHED",
+   "tags": [
+    "작명",
+    "기타"
+   ]
+  },
+  "ondo": {
+   "adult": false,
+   "category": "others",
+   "kind": "BASIC",
+   "name": "연애 온도 사주",
+   "original_price": 9900,
+   "price": 4900,
+   "status": "PUBLISHED",
+   "tags": [
+    "사주",
+    "연애",
+    "궁합"
+   ]
+  },
+  "palmistry": {
+   "adult": false,
+   "category": "others",
+   "kind": "VIBE",
+   "name": "손금으로 보는 나의 운명",
+   "original_price": 0,
+   "price": 0,
+   "status": "PUBLISHED",
+   "tags": [
+    "기타"
+   ]
+  },
+  "pregnancy": {
+   "adult": false,
+   "category": "standard",
+   "kind": "BASIC",
+   "name": "백월아씨 임신사주",
+   "original_price": 52000,
+   "price": 32400,
+   "status": "PUBLISHED",
+   "tags": [
+    "신규",
+    "사주",
+    "궁합"
+   ]
+  },
+  "queerlove": {
+   "adult": false,
+   "category": "standard",
+   "kind": "BASIC",
+   "name": "퀴어사주",
+   "original_price": 47900,
+   "price": 27400,
+   "status": "PUBLISHED",
+   "tags": [
+    "연애",
+    "사주",
+    "동성애",
+    "퀴어"
+   ]
+  },
+  "redbirdlove": {
+   "adult": false,
+   "category": "premium",
+   "kind": "BASIC",
+   "name": "사방신 주작 화영의 연애신점",
+   "original_price": 66400,
+   "price": 39700,
+   "status": "PUBLISHED",
+   "tags": [
+    "연애",
+    "신규",
+    "사주"
+   ]
+  },
+  "redlotuslady": {
+   "adult": false,
+   "category": "premium",
+   "kind": "SIGNATURE",
+   "name": "홍연아씨 사주궁합",
+   "original_price": 80000,
+   "price": 54700,
+   "status": "PUBLISHED",
+   "tags": [
+    "연애",
+    "궁합",
+    "사주"
+   ]
+  },
+  "redlove": {
+   "adult": false,
+   "category": "premium",
+   "kind": "SIGNATURE",
+   "name": "홍연아씨 연애비책",
+   "original_price": 47000,
+   "price": 29700,
+   "status": "PUBLISHED",
+   "tags": [
+    "연애",
+    "사주"
+   ]
+  },
+  "scary": {
+   "adult": false,
+   "category": "standard",
+   "kind": "BASIC",
+   "name": "삼목구 이안의 흉살사주",
+   "original_price": 45700,
+   "price": 27400,
+   "status": "PUBLISHED",
+   "tags": [
+    "사주",
+    "신규",
+    "사주기타"
+   ]
+  },
+  "seduction": {
+   "adult": false,
+   "category": "standard",
+   "kind": "BASIC",
+   "name": "유혹비책",
+   "original_price": 47900,
+   "price": 27400,
+   "status": "PUBLISHED",
+   "tags": [
+    "연애",
+    "궁합",
+    "사주"
+   ]
+  },
+  "sia": {
+   "adult": false,
+   "category": "others",
+   "kind": "VIBE",
+   "name": "시아의 카톡 대화 분석",
+   "original_price": 49900,
+   "price": 19800,
+   "status": "PUBLISHED",
+   "tags": [
+    "기타"
+   ]
+  },
+  "tarot-3month-love": {
+   "adult": false,
+   "category": "standard",
+   "kind": "VIBE",
+   "name": "다가올 3개월의 연애운",
+   "original_price": 9900,
+   "price": 5900,
+   "status": "PUBLISHED",
+   "tags": [
+    "타로",
+    "연애"
+   ]
+  },
+  "tarot-animal-heart": {
+   "adult": false,
+   "category": "standard",
+   "kind": "VIBE",
+   "name": "반려동물의 모든 것",
+   "original_price": 15900,
+   "price": 9900,
+   "status": "PUBLISHED",
+   "tags": [
+    "타로",
+    "반려동물"
+   ]
+  },
+  "tarot-attractive-point": {
+   "adult": false,
+   "category": "standard",
+   "kind": "VIBE",
+   "name": "사람들이 보는 내 이미지",
+   "original_price": 9900,
+   "price": 5900,
+   "status": "PUBLISHED",
+   "tags": [
+    "타로",
+    "연애"
+   ]
+  },
+  "tarot-breaking-up": {
+   "adult": false,
+   "category": "standard",
+   "kind": "VIBE",
+   "name": "이별이 고민된다면",
+   "original_price": 15900,
+   "price": 9900,
+   "status": "PUBLISHED",
+   "tags": [
+    "타로",
+    "연애",
+    "관계",
+    "마음",
+    "사랑",
+    "이별",
+    "헤어짐"
+   ]
+  },
+  "tarot-daily-reunion": {
+   "adult": false,
+   "category": "standard",
+   "kind": "VIBE",
+   "name": "오늘의 재회확률",
+   "original_price": 5500,
+   "price": 2900,
+   "status": "PUBLISHED",
+   "tags": [
+    "타로",
+    "연애",
+    "재회"
+   ]
+  },
+  "tarot-inner-thought": {
+   "adult": false,
+   "category": "standard",
+   "kind": "VIBE",
+   "name": "그 사람의 속마음",
+   "original_price": 9900,
+   "price": 5900,
+   "status": "PUBLISHED",
+   "tags": [
+    "타로",
+    "연애"
+   ]
+  },
+  "tarot-love-signal": {
+   "adult": false,
+   "category": "standard",
+   "kind": "VIBE",
+   "name": "지금 나를 좋아하는 사람",
+   "original_price": 9900,
+   "price": 5900,
+   "status": "PUBLISHED",
+   "tags": [
+    "타로",
+    "연애"
+   ]
+  },
+  "tarot-monthly-reunion": {
+   "adult": false,
+   "category": "standard",
+   "kind": "VIBE",
+   "name": "이달의 재회확률",
+   "original_price": 15900,
+   "price": 9900,
+   "status": "PUBLISHED",
+   "tags": [
+    "타로",
+    "연애",
+    "재회"
+   ]
+  },
+  "ziweicouple": {
+   "adult": false,
+   "category": "standard",
+   "kind": "BASIC",
+   "name": "연화무녀 자미궁합",
+   "original_price": 53400,
+   "price": 37400,
+   "status": "PUBLISHED",
+   "tags": [
+    "자미두수",
+    "궁합"
+   ]
+  },
+  "ziweilove": {
+   "adult": false,
+   "category": "standard",
+   "kind": "BASIC",
+   "name": "몽월소녀 별의연서",
+   "original_price": 45700,
+   "price": 27400,
+   "status": "PUBLISHED",
+   "tags": [
+    "자미두수",
+    "연애"
+   ]
+  },
+  "ziweimarriage": {
+   "adult": false,
+   "category": "standard",
+   "kind": "BASIC",
+   "name": "연화무녀 자미결혼",
+   "original_price": 45700,
+   "price": 27400,
+   "status": "PUBLISHED",
+   "tags": [
+    "신규",
+    "자미두수"
+   ]
+  },
+  "ziweitotal": {
+   "adult": false,
+   "category": "premium",
+   "kind": "BASIC",
+   "name": "몽월소녀 자미두수",
+   "original_price": 42500,
+   "price": 29700,
+   "status": "PUBLISHED",
+   "tags": [
+    "종합",
+    "자미두수"
+   ]
+  }
+ },
+ "date": "2026-11-30",
+ "tightsaju": {
+  "JP:appearance-jp": {
+   "country": "JP",
+   "launched_at": "2026-11-20",
+   "name": "外見コンプ四柱推命",
+   "original_price": 4980,
+   "price": 2980,
+   "rating": 0,
+   "views": 89
+  },
+  "JP:match29-jp": {
+   "country": "JP",
+   "launched_at": "2026-03-31",
+   "name": "ピンク相性四柱推命",
+   "original_price": 3900,
+   "price": 1980,
+   "rating": 5,
+   "views": 2140
+  },
+  "JP:mzmudang-jp": {
+   "country": "JP",
+   "launched_at": "2026-06-25",
+   "name": "韓国の命理師・ポムサン道令",
+   "original_price": 4980,
+   "price": 2980,
+   "rating": 4.61,
+   "views": 1206
+  },
+  "JP:mzpian-jp": {
+   "country": "JP",
+   "launched_at": "2026-07-27",
+   "name": "韓国の巫女・彼岸｜恋愛四柱推命",
+   "original_price": 4500,
+   "price": 2980,
+   "rating": 4.73,
+   "views": 446
+  },
+  "JP:ninetail-jp": {
+   "country": "JP",
+   "launched_at": "2026-11-26",
+   "name": "九尾の狐四柱推命",
+   "original_price": 4980,
+   "price": 2980,
+   "rating": 0,
+   "views": 86
+  },
+  "JP:possessive-jp": {
+   "country": "JP",
+   "launched_at": "2026-08-12",
+   "name": "執着強めな四柱推命",
+   "original_price": 4980,
+   "price": 2980,
+   "rating": 4.67,
+   "views": 55
+  },
+  "JP:solo-jp": {
+   "country": "JP",
+   "launched_at": "2025-10-17",
+   "name": "出会い運",
+   "original_price": 3900,
+   "price": 1980,
+   "rating": 4.21,
+   "views": 1204
+  },
+  "JP:spiritshaman-jp": {
+   "country": "JP",
+   "launched_at": "2026-11-20",
+   "name": "韓国の万神・霊鬼神占",
+   "original_price": 4980,
+   "price": 2980,
+   "rating": 0,
+   "views": 32
+  },
+  "KR:1-percent": {
+   "country": "KR",
+   "launched_at": "2026-01-11",
+   "name": "1% 사주 리포트",
+   "original_price": 89000,
+   "price": 69000,
+   "rating": 4.53,
+   "views": 26095
+  },
+  "KR:adult29": {
+   "country": "KR",
+   "launched_at": "2025-11-09",
+   "name": "29금 에로스 사주",
+   "original_price": 79000,
+   "price": 36900,
+   "rating": 4.56,
+   "views": 53173
+  },
+  "KR:again": {
+   "country": "KR",
+   "launched_at": "2025-09-23",
+   "name": "재회사주",
+   "original_price": 64100,
+   "price": 29900,
+   "rating": 4.46,
+   "views": 315791
+  },
+  "KR:againjami": {
+   "country": "KR",
+   "launched_at": "2026-05-16",
+   "name": "재회자미두수",
+   "original_price": 50000,
+   "price": 29800,
+   "rating": 4.39,
+   "views": 8155
+  },
+  "KR:againshin": {
+   "country": "KR",
+   "launched_at": "2026-10-23",
+   "name": "원희의 재회신점",
+   "original_price": 65000,
+   "price": 36500,
+   "rating": 4.61,
+   "views": 4095
+  },
+  "KR:appearance": {
+   "country": "KR",
+   "launched_at": "2026-08-14",
+   "name": "외모정병 사주",
+   "original_price": 68000,
+   "price": 39700,
+   "rating": 4.49,
+   "views": 18060
+  },
+  "KR:authentic": {
+   "country": "KR",
+   "launched_at": "2026-10-30",
+   "name": "해온 정통사주",
+   "original_price": 89000,
+   "price": 37000,
+   "rating": 4.71,
+   "views": 9213
+  },
+  "KR:baramgi": {
+   "country": "KR",
+   "launched_at": "2026-06-13",
+   "name": "내 연인의 바람기",
+   "original_price": 39900,
+   "price": 29900,
+   "rating": 4.56,
+   "views": 3529
+  },
+  "KR:baramgijami": {
+   "country": "KR",
+   "launched_at": "2026-06-17",
+   "name": "바람기 자미두수",
+   "original_price": 53900,
+   "price": 35900,
+   "rating": 5,
+   "views": 124
+  },
+  "KR:birthtime-generator": {
+   "country": "KR",
+   "launched_at": "2026-07-14",
+   "name": "태어난 시간 추적기",
+   "original_price": 0,
+   "price": 0,
+   "rating": 4.12,
+   "views": 8
+  },
+  "KR:career": {
+   "country": "KR",
+   "launched_at": "2025-11-07",
+   "name": "커리어 사주",
+   "original_price": 86400,
+   "price": 29800,
+   "rating": 4.28,
+   "views": 31354
+  },
+  "KR:children": {
+   "country": "KR",
+   "launched_at": "2025-10-30",
+   "name": "자녀사주",
+   "original_price": 117800,
+   "price": 29700,
+   "rating": 4.4,
+   "views": 6808
+  },
+  "KR:concern": {
+   "country": "KR",
+   "launched_at": "2026-01-24",
+   "name": "고민사주",
+   "original_price": 50000,
+   "price": 13900,
+   "rating": 0,
+   "views": 2
+  },
+  "KR:desirezodiac": {
+   "country": "KR",
+   "launched_at": "2026-05-16",
+   "name": "욕망의 별자리",
+   "original_price": 52200,
+   "price": 37400,
+   "rating": 4.61,
+   "views": 22043
+  },
+  "KR:dohwa": {
+   "country": "KR",
+   "launched_at": "2025-10-08",
+   "name": "매력살 분석 리포트",
+   "original_price": 36740,
+   "price": 19900,
+   "rating": 4.77,
+   "views": 40561
+  },
+  "KR:fox-solo": {
+   "country": "KR",
+   "launched_at": "2025-11-19",
+   "name": "여우 연애사주",
+   "original_price": 45000,
+   "price": 19900,
+   "rating": 4.67,
+   "views": 298927
+  },
+  "KR:gender": {
+   "country": "KR",
+   "launched_at": "2026-03-13",
+   "name": "퀴어 연애운 사주",
+   "original_price": 63000,
+   "price": 29900,
+   "rating": 4.43,
+   "views": 13706
+  },
+  "KR:gender29": {
+   "country": "KR",
+   "launched_at": "2026-04-03",
+   "name": "퀴어 속궁합 사주",
+   "original_price": 82500,
+   "price": 38800,
+   "rating": 4.44,
+   "views": 3689
+  },
+  "KR:god-made-me": {
+   "country": "KR",
+   "launched_at": "2026-06-23",
+   "name": "신이 나를 만들 때",
+   "original_price": 0,
+   "price": 0,
+   "rating": 0,
+   "views": 5
+  },
+  "KR:marriage": {
+   "country": "KR",
+   "launched_at": "2025-11-17",
+   "name": "결혼궁합 사주",
+   "original_price": 31500,
+   "price": 22000,
+   "rating": 4.09,
+   "views": 16452
+  },
+  "KR:marry": {
+   "country": "KR",
+   "launched_at": "2026-02-13",
+   "name": "결혼사주",
+   "original_price": 36000,
+   "price": 24500,
+   "rating": 4.16,
+   "views": 30445
+  },
+  "KR:match": {
+   "country": "KR",
+   "launched_at": "2025-09-12",
+   "name": "궁합",
+   "original_price": 67100,
+   "price": 22222,
+   "rating": 4.49,
+   "views": 42066
+  },
+  "KR:match29": {
+   "country": "KR",
+   "launched_at": "2025-12-05",
+   "name": "29금 속궁합 사주",
+   "original_price": 49000,
+   "price": 29800,
+   "rating": 4.47,
+   "views": 43340
+  },
+  "KR:money": {
+   "country": "KR",
+   "launched_at": "2025-10-29",
+   "name": "재물운",
+   "original_price": 120000,
+   "price": 59000,
+   "rating": 4.47,
+   "views": 139742
+  },
+  "KR:mzmudang": {
+   "country": "KR",
+   "launched_at": "2026-04-12",
+   "name": "MZ범산도령 사주",
+   "original_price": 63000,
+   "price": 49000,
+   "rating": 4.56,
+   "views": 93475
+  },
+  "KR:mzpian": {
+   "country": "KR",
+   "launched_at": "2026-07-03",
+   "name": "MZ무녀 피안 연애사주",
+   "original_price": 58600,
+   "price": 39000,
+   "rating": 4.54,
+   "views": 55816
+  },
+  "KR:new-year": {
+   "country": "KR",
+   "launched_at": "2025-11-18",
+   "name": "2026 신년사주",
+   "original_price": 65000,
+   "price": 29900,
+   "rating": 4.56,
+   "views": 85708
+  },
+  "KR:ninetail": {
+   "country": "KR",
+   "launched_at": "2026-03-27",
+   "name": "구미호 사주",
+   "original_price": 33000,
+   "price": 29800,
+   "rating": 4.58,
+   "views": 27195
+  },
+  "KR:ohang-match": {
+   "country": "KR",
+   "launched_at": "2026-03-12",
+   "name": "그룹 사주 궁합도",
+   "original_price": 19900,
+   "price": 4900,
+   "rating": 0,
+   "views": 2
+  },
+  "KR:pakpok": {
+   "country": "KR",
+   "launched_at": "2025-11-24",
+   "name": "팩폭사주",
+   "original_price": 45000,
+   "price": 19900,
+   "rating": 4.39,
+   "views": 23862
+  },
+  "KR:possessive": {
+   "country": "KR",
+   "launched_at": "2026-02-27",
+   "name": "집착광공 사주",
+   "original_price": 43000,
+   "price": 29800,
+   "rating": 4.31,
+   "views": 31205
+  },
+  "KR:pregnancy": {
+   "country": "KR",
+   "launched_at": "2026-05-29",
+   "name": "임신사주",
+   "original_price": 56000,
+   "price": 24500,
+   "rating": 4.52,
+   "views": 3718
+  },
+  "KR:saju2900": {
+   "country": "KR",
+   "launched_at": "2025-12-15",
+   "name": "사주2900",
+   "original_price": 70000,
+   "price": 500,
+   "rating": 4.77,
+   "views": 0
+  },
+  "KR:solo": {
+   "country": "KR",
+   "launched_at": "2025-09-28",
+   "name": "솔로탈출 연애운",
+   "original_price": 45000,
+   "price": 19900,
+   "rating": 4.61,
+   "views": 379893
+  },
+  "KR:som": {
+   "country": "KR",
+   "launched_at": "2025-11-17",
+   "name": "썸 궁합사주",
+   "original_price": 31500,
+   "price": 19900,
+   "rating": 4.61,
+   "views": 25930
+  },
+  "KR:someboong": {
+   "country": "KR",
+   "launched_at": "2026-06-05",
+   "name": "썸붕 자미두수",
+   "original_price": 45000,
+   "price": 29800,
+   "rating": 4.52,
+   "views": 5325
+  },
+  "KR:spiritshaman": {
+   "country": "KR",
+   "launched_at": "2026-09-23",
+   "name": "MZ만신 영귀신점",
+   "original_price": 69000,
+   "price": 49000,
+   "rating": 4.76,
+   "views": 12674
+  },
+  "KR:star-chemistry": {
+   "country": "KR",
+   "launched_at": "2025-11-24",
+   "name": "최애와 나의 궁합은",
+   "original_price": 9900,
+   "price": 2900,
+   "rating": 4.59,
+   "views": 0
+  },
+  "KR:starchild": {
+   "country": "KR",
+   "launched_at": "2026-09-05",
+   "name": "별의 아이",
+   "original_price": 36000,
+   "price": 24500,
+   "rating": 4.62,
+   "views": 5164
+  },
+  "KR:starchild-full": {
+   "country": "KR",
+   "launched_at": "2026-09-05",
+   "name": "풀 패스 스토리 챕터(16편)",
+   "original_price": 106500,
+   "price": 49000,
+   "rating": 0,
+   "views": 9
+  },
+  "KR:starchild-unlock": {
+   "country": "KR",
+   "launched_at": "2026-10-14",
+   "name": "1편만 더",
+   "original_price": 15000,
+   "price": 9000,
+   "rating": 0,
+   "views": 6
+  },
+  "KR:starchild-unlock-bundle": {
+   "country": "KR",
+   "launched_at": "2026-09-13",
+   "name": "안 고른 6편 한번에",
+   "original_price": 54000,
+   "price": 24500,
+   "rating": 0,
+   "views": 7
+  },
+  "KR:starsun": {
+   "country": "KR",
+   "launched_at": "2025-12-14",
+   "name": "별해사주",
+   "original_price": 129000,
+   "price": 69000,
+   "rating": 4.41,
+   "views": 20054
+  },
+  "KR:toxiclove": {
+   "country": "KR",
+   "launched_at": "2026-09-17",
+   "name": "정병궁합 사주",
+   "original_price": 39000,
+   "price": 28000,
+   "rating": 4.76,
+   "views": 6011
+  },
+  "KR:trans": {
+   "country": "KR",
+   "launched_at": "2025-11-10",
+   "name": "환승연애 사주",
+   "original_price": 99000,
+   "price": 39000,
+   "rating": 4.67,
+   "views": 28137
+  },
+  "SC:dohwa-sc": {
+   "country": "SC",
+   "launched_at": "2026-11-13",
+   "name": "魅力桃花分析报告",
+   "original_price": 27,
+   "price": 13,
+   "rating": 0,
+   "views": 7
+  },
+  "SC:mzmudang-sc": {
+   "country": "SC",
+   "launched_at": "2026-08-21",
+   "name": "韩国范山道令 命理",
+   "original_price": 40,
+   "price": 20,
+   "rating": 4.83,
+   "views": 0
+  },
+  "SG:solo-sc": {
+   "country": "SG",
+   "launched_at": "2026-02-15",
+   "name": "单身脱出",
+   "original_price": 26,
+   "price": 22,
+   "rating": 3.54,
+   "views": 0
+  },
+  "TH:mzmudang-th": {
+   "country": "TH",
+   "launched_at": "2026-05-10",
+   "name": "บ็อมซานโทเรียงเกาหลี ดูดวง",
+   "original_price": 1490,
+   "price": 690,
+   "rating": 4.7,
+   "views": 3150
+  },
+  "TH:solo-th": {
+   "country": "TH",
+   "launched_at": "2026-05-19",
+   "name": "ดวงความรักหลุดโสด",
+   "original_price": 690,
+   "price": 390,
+   "rating": 0,
+   "views": 331919
+  },
+  "TW:1-percent-tw": {
+   "country": "TW",
+   "launched_at": "2026-02-12",
+   "name": "1% 八字",
+   "original_price": 1990,
+   "price": 1499,
+   "rating": 4.5,
+   "views": 14432
+  },
+  "TW:5elements-tw": {
+   "country": "TW",
+   "launched_at": "2026-07-06",
+   "name": "五行合盤",
+   "original_price": 0,
+   "price": 0,
+   "rating": 0,
+   "views": 0
+  },
+  "TW:again-tw": {
+   "country": "TW",
+   "launched_at": "2026-05-12",
+   "name": "復合命理",
+   "original_price": 1200,
+   "price": 590,
+   "rating": 4.72,
+   "views": 5539
+  },
+  "TW:againjami-tw": {
+   "country": "TW",
+   "launched_at": "2026-06-09",
+   "name": "復合紫微斗數",
+   "original_price": 990,
+   "price": 590,
+   "rating": 4.48,
+   "views": 3476
+  },
+  "TW:againshin-tw": {
+   "country": "TW",
+   "launched_at": "2026-11-06",
+   "name": "沅禧的復合八字",
+   "original_price": 1590,
+   "price": 1290,
+   "rating": 4.83,
+   "views": 936
+  },
+  "TW:appearance-tw": {
+   "country": "TW",
+   "launched_at": "2026-09-12",
+   "name": "外貌焦慮八字",
+   "original_price": 1290,
+   "price": 1090,
+   "rating": 4.62,
+   "views": 1731
+  },
+  "TW:authentic-tw": {
+   "country": "TW",
+   "launched_at": "",
+   "name": "清玉 正統八字",
+   "original_price": 2990,
+   "price": 1590,
+   "rating": 0,
+   "views": 0
+  },
+  "TW:children-tw": {
+   "country": "TW",
+   "launched_at": "2026-08-26",
+   "name": "子女八字",
+   "original_price": 2700,
+   "price": 1370,
+   "rating": 4.83,
+   "views": 757
+  },
+  "TW:desirezodiac-tw": {
+   "country": "TW",
+   "launched_at": "2026-06-09",
+   "name": "墮落星盤",
+   "original_price": 1290,
+   "price": 490,
+   "rating": 4.69,
+   "views": 4017
+  },
+  "TW:dohwa-tw": {
+   "country": "TW",
+   "launched_at": "2025-12-13",
+   "name": "魅力桃花分析報告",
+   "original_price": 800,
+   "price": 390,
+   "rating": 4.83,
+   "views": 12191
+  },
+  "TW:gender-tw": {
+   "country": "TW",
+   "launched_at": "2026-03-29",
+   "name": "同志戀愛八字",
+   "original_price": 800,
+   "price": 690,
+   "rating": 4.48,
+   "views": 6964
+  },
+  "TW:gender29-tw": {
+   "country": "TW",
+   "launched_at": "2026-08-17",
+   "name": "同志性合盤八字",
+   "original_price": 2450,
+   "price": 1190,
+   "rating": 5,
+   "views": 2473
+  },
+  "TW:job-tw": {
+   "country": "TW",
+   "launched_at": "2026-03-23",
+   "name": "職業命盤",
+   "original_price": 1590,
+   "price": 890,
+   "rating": 4.68,
+   "views": 22992
+  },
+  "TW:marry-tw": {
+   "country": "TW",
+   "launched_at": "2026-04-09",
+   "name": "婚姻命盤",
+   "original_price": 1290,
+   "price": 590,
+   "rating": 4.42,
+   "views": 5335
+  },
+  "TW:match29-tw": {
+   "country": "TW",
+   "launched_at": "2026-01-12",
+   "name": "僅限成人｜親密合盤",
+   "original_price": 1180,
+   "price": 599,
+   "rating": 4.66,
+   "views": 35973
+  },
+  "TW:money-tw": {
+   "country": "TW",
+   "launched_at": "2025-11-12",
+   "name": "錢途有解",
+   "original_price": 1650,
+   "price": 690,
+   "rating": 4.76,
+   "views": 14765
+  },
+  "TW:mzmudang-tw": {
+   "country": "TW",
+   "launched_at": "2026-04-23",
+   "name": "韓國範山道令 命理",
+   "original_price": 1990,
+   "price": 1490,
+   "rating": 4.69,
+   "views": 77393
+  },
+  "TW:mzpian-tw": {
+   "country": "TW",
+   "launched_at": "2026-07-14",
+   "name": "韓國女巫・彼岸｜戀愛八字",
+   "original_price": 4600,
+   "price": 1590,
+   "rating": 4.66,
+   "views": 18191
+  },
+  "TW:ninetail-tw": {
+   "country": "TW",
+   "launched_at": "2026-07-23",
+   "name": "九尾狐八字",
+   "original_price": 940,
+   "price": 850,
+   "rating": 4.53,
+   "views": 7951
+  },
+  "TW:possessive-tw": {
+   "country": "TW",
+   "launched_at": "2026-06-05",
+   "name": "瘋批病嬌八字",
+   "original_price": 590,
+   "price": 490,
+   "rating": 4.45,
+   "views": 21549
+  },
+  "TW:potian-tw": {
+   "country": "TW",
+   "launched_at": "2026-09-04",
+   "name": "破天 紫微斗數",
+   "original_price": 2271,
+   "price": 1590,
+   "rating": 4.28,
+   "views": 6735
+  },
+  "TW:pregnancy-tw": {
+   "country": "TW",
+   "launched_at": "2026-08-25",
+   "name": "懷孕八字",
+   "original_price": 1060,
+   "price": 730,
+   "rating": 5,
+   "views": 1035
+  },
+  "TW:shyshy29-tw": {
+   "country": "TW",
+   "launched_at": "2026-01-09",
+   "name": "僅限成人｜親密八字",
+   "original_price": 1280,
+   "price": 590,
+   "rating": 4.32,
+   "views": 21859
+  },
+  "TW:solo-tw": {
+   "country": "TW",
+   "launched_at": "2025-11-24",
+   "name": "戀愛八字",
+   "original_price": 890,
+   "price": 460,
+   "rating": 3.84,
+   "views": 45452
+  },
+  "TW:spiritshaman-tw": {
+   "country": "TW",
+   "launched_at": "2026-10-02",
+   "name": "韓國萬神 天機八字",
+   "original_price": 1690,
+   "price": 1390,
+   "rating": 4.57,
+   "views": 6183
+  },
+  "TW:star-chemistry-tw": {
+   "country": "TW",
+   "launched_at": "2026-07-29",
+   "name": "明星合盤",
+   "original_price": 299,
+   "price": 99,
+   "rating": 4.36,
+   "views": 1
+  },
+  "TW:starsun-tw": {
+   "country": "TW",
+   "launched_at": "2026-01-06",
+   "name": "星解 - 你的命運檔案",
+   "original_price": 3850,
+   "price": 1990,
+   "rating": 4.78,
+   "views": 15689
+  },
+  "US:mzmudang-en": {
+   "country": "US",
+   "launched_at": "2026-06-16",
+   "name": "Korean Shaman Saju",
+   "original_price": 40,
+   "price": 20,
+   "rating": 0,
+   "views": 0
+  },
+  "US:starsun-en": {
+   "country": "US",
+   "launched_at": "2026-03-22",
+   "name": "Byeolhae",
+   "original_price": 90,
+   "price": 48,
+   "rating": 0,
+   "views": 0
+  }
+ }
+}
