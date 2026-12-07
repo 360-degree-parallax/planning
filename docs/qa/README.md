@@ -24,6 +24,8 @@
 ## 목록
 | 날짜 | 질문 | 파일 |
 |---|---|---|
+| 2026-12-07 | 사주 광고 소재는 첫 1초에 무엇으로 멈추게 하나 (후킹 패턴 8가지·화면 규칙·레퍼런스) | [2026-12-07-ad-hook-copy.md](2026-12-07-ad-hook-copy.md) |
+| 2026-12-07 | 상세 페이지는 어떻게 짜나 — 고객 유형 A·B·C, 무료 결과지 6단계, 결제 페이지 9블록(강의 정리·이해 점검) | [2026-12-07-detail-page-lecture.md](2026-12-07-detail-page-lecture.md) · 프롬프트 [`research/marketing-copy/`](../../research/marketing-copy/README.md) |
 | 2026-11-30 | 청월당 '운세 상담'(캐릭터 채팅)은 어떻게 고도화할까 — 이슈트리·5 Why·So what·Why not yet·꼬리 아이디어 | [2026-11-30-cheongwoldang-chat-ideas.md](2026-11-30-cheongwoldang-chat-ideas.md) |
 | 2026-11-29 | 무엇이 얼마나·언제 팔리고 어떻게 결제까지 가나 (리뷰 판매 추정·재구매·퍼널·약관·수요 달력·유튜브) | [2026-11-29-sales-funnel-calendar.md](2026-11-29-sales-funnel-calendar.md) |
 | 2026-11-29 | 시장조사 보강: 공식 통계·광고 소재·상담 플랫폼·불만·가격 추적·해외판·사주나루 장기 추이 | [종합](2026-11-29-market-research-plus.md) · [불만·환불](2026-11-29-complaints.md) · [해외판](2026-11-29-overseas.md) |
